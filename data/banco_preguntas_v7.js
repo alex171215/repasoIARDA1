@@ -5274,6 +5274,10 @@ window.QUIZ_DATA = {
           "label": "Semana 13 · Introducción a Keras (30)"
         },
         {
+          "value": "semana14nlp",
+          "label": "Semana 14 · NLP y Preprocesamiento (30)"
+        },
+        {
           "value": "incorrect",
           "label": "Solo Preguntas Erradas"
         },
@@ -11456,6 +11460,426 @@ window.QUIZ_DATA = {
           ],
           "correct": 3,
           "feedback": "modelo_credito.keras guarda arquitectura, pesos, compile() y optimizador en formato nativo; como la red no está dentro de un Pipeline de scikit-learn, el StandardScaler se guarda aparte con joblib. Para 1 cliente, predict() retorna shape (1, 1), por lo que [0, 0] extrae la probabilidad escalar."
+        },
+        {
+          "id": "s14-nl-001",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿En qué consiste la clasificación de sentimiento y cómo se implementa en el curso?",
+          "options": [
+            "Asigna polaridad positiva o negativa a un texto tras preprocesarlo, vectorizarlo y entrenar ML.",
+            "Agrupa reseñas no etiquetadas con K-Means para descubrir temas latentes.",
+            "Traduce opiniones de varios idiomas a inglés antes de contar únicamente signos de exclamación y emojis.",
+            "Calcula el error cuadrático medio entre la longitud en palabras de cada reseña y un puntaje continuo."
+          ],
+          "correct": 0,
+          "feedback": "La clasificación de sentimiento es aprendizaje supervisado (binario en la clase: 1 = positiva, 0 = negativa): cada reseña pasa por un pipeline de limpieza, se vectoriza (BoW o TF-IDF) y se clasifica con un modelo como Regresión Logística."
+        },
+        {
+          "id": "s14-nl-002",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué estudia el Procesamiento de Lenguaje Natural (NLP)?",
+          "options": [
+            "El diseño de GPUs para entrenar redes convolucionales en imágenes.",
+            "Las técnicas de compresión sin pérdida para almacenar archivos CSV de texto en bases de datos SQL.",
+            "El campo de la IA que permite analizar, comprender y generar lenguaje humano en texto o voz.",
+            "El conjunto de reglas estadísticas para detectar valores atípicos en series numéricas financieras."
+          ],
+          "correct": 2,
+          "feedback": "NLP (Natural Language Processing) es el área de la IA dedicada a que un programa pueda leer, analizar, comprender y generar lenguaje humano (ya sea texto o voz) de forma útil."
+        },
+        {
+          "id": "s14-nl-003",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Cuál de los siguientes grupos reúne únicamente aplicaciones típicas de NLP?",
+          "options": [
+            "Segmentación de píxeles, filtrado de spam y reducción con PCA.",
+            "Traducción automática, detección de objetos con YOLO y clustering espacial mediante DBSCAN.",
+            "Asistentes conversacionales, predicción numérica de precios con MSE y búsqueda en rejilla GridSearchCV.",
+            "Análisis de sentimiento, filtrado de spam, traducción automática y asistentes conversacionales."
+          ],
+          "correct": 3,
+          "feedback": "Las cuatro aplicaciones destacadas de NLP en clase son: análisis de sentimiento (reseñas), filtrado de spam (correos), traducción automática (DeepL, Google Translate) y asistentes conversacionales (ChatGPT, Gemini, Claude)."
+        },
+        {
+          "id": "s14-nl-004",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En NLP, «el banco está lleno» (dinero vs. parque), «rico/rica/ricos» y «RICO!!!» ilustran respectivamente tres dificultades del texto:",
+          "options": [
+            "Ruido, ambigüedad y variación de forma.",
+            "Ambigüedad, variación de forma y ruido en el lenguaje natural.",
+            "Variación de forma, ruido y ambigüedad, que impiden aplicar StandardScaler al texto.",
+            "Ambigüedad, ruido y sobreajuste léxico al entrenar una regresión logística binaria."
+          ],
+          "correct": 1,
+          "feedback": "Son los tres retos del lenguaje natural para un modelo: ambigüedad (una palabra cambia según contexto), variación de forma (rico/rica/ricos parecen distintas) y ruido (mayúsculas, signos, emojis y tildes)."
+        },
+        {
+          "id": "s14-nl-005",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Dado que los modelos clásicos de ML solo operan con números, ¿cómo se resuelve el procesamiento de texto crudo?",
+          "options": [
+            "Se ordena alfabéticamente cada reseña y se convierte a código ASCII.",
+            "Se reemplaza cada oración por su cantidad total de caracteres y se normaliza con StandardScaler.",
+            "Se aplica un pipeline de preprocesamiento y luego se vectoriza.",
+            "Se entrena primero la regresión logística sobre el texto crudo para que aprenda a ignorar signos y tildes."
+          ],
+          "correct": 2,
+          "feedback": "Primero un pipeline de preprocesamiento limpia y unifica el texto (normalización, tokenización, negaciones, stopwords y stemming), y después una técnica de vectorización (BoW o TF-IDF) lo transforma en vectores numéricos."
+        },
+        {
+          "id": "s14-nl-006",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Cuál es la secuencia correcta de los 7 pasos del pipeline completo desde el texto crudo hasta la predicción?",
+          "options": [
+            "Normalización → Tokenización → Negaciones → Stopwords → Stemming → Vectorización → Modelo ML",
+            "Tokenización → Normalización → Stopwords → Negaciones → Stemming → Vectorización → Modelo ML",
+            "Normalización → Tokenización → Stopwords → Negaciones → Stemming → Vectorización → Modelo ML",
+            "Normalización → Negaciones → Tokenización → Stemming → Vectorización → Modelo ML"
+          ],
+          "correct": 0,
+          "feedback": "Los 7 pasos son: 1) Normalización, 2) Tokenización, 3) Negaciones (antes de stopwords), 4) Stopwords, 5) Stemming, 6) Vectorización (BoW/TF-IDF) y 7) Modelo de ML (Regresión Logística)."
+        },
+        {
+          "id": "s14-nl-007",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el vocabulario de NLP aplicado al taller (600 reseñas), ¿qué significan los términos 'documento' y 'corpus'?",
+          "options": [
+            "Documento: conjunto de 600 reseñas; corpus: cada stem único.",
+            "Documento: el archivo .pkl exportado; corpus: únicamente las reseñas del conjunto de prueba.",
+            "Documento: cada columna del vector TF-IDF; corpus: la lista de stopwords del idioma español.",
+            "Documento: cada reseña analizada; corpus: el conjunto total de reseñas."
+          ],
+          "correct": 3,
+          "feedback": "Un documento es cada texto individual que se analiza (en el taller, una reseña), mientras que el corpus es el conjunto completo de documentos (las 600 reseñas del dataset)."
+        },
+        {
+          "id": "s14-nl-008",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué transformaciones realiza exactamente el paso de normalización sobre una reseña?",
+          "options": [
+            "Divide el texto en palabras y quita artículos y verbos.",
+            "Pasa todo a minúsculas, quita tildes (conservando ñ) y borra signos y emojis.",
+            "Recorta sufijos de cada palabra para dejar su raíz común mediante SnowballStemmer.",
+            "Une cada negación con la siguiente palabra usando 'no_' antes de eliminar signos de puntuación."
+          ],
+          "correct": 1,
+          "feedback": "La normalización convierte el texto a minúsculas (.lower()), quita tildes y diéresis con translate(TILDES) preservando la ñ, y elimina puntuación y emojis con re.sub(r'[^\\w\\s]', '', texto)."
+        },
+        {
+          "id": "s14-nl-009",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué hace la tokenización y qué ventaja ofrece word_tokenize() de NLTK frente a texto.split()?",
+          "options": [
+            "Segmenta el texto en tokens; word_tokenize maneja mejor signos residuales.",
+            "Elimina palabras vacías de la oración; word_tokenize además traduce tildes automáticamente.",
+            "Convierte cada frase en un vector TF-IDF; word_tokenize ordena las columnas alfabéticamente.",
+            "Extrae la raíz gramatical de verbos y adjetivos; word_tokenize evita usar SnowballStemmer."
+          ],
+          "correct": 0,
+          "feedback": "Tokenizar segmenta un texto en unidades mínimas llamadas tokens (palabras en clasificación de texto). Sobre texto ya normalizado coincide con split(), pero word_tokenize(..., language='spanish') es más robusto si quedan signos."
+        },
+        {
+          "id": "s14-nl-010",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué si se eliminan las stopwords ANTES de tratar las negaciones, la reseña «La fanesca no estuvo nada rica» se clasifica mal?",
+          "options": [
+            "Porque quitar stopwords antes convierte 'fanesca' en una raíz desconocida.",
+            "Porque el stemmer de NLTK solo reconoce palabras negadas si aún conservan los artículos 'la' y 'el'.",
+            "Porque NLTK incluye 'no' y 'nada' en stopwords, dejando 'fanesca rica' (parece positiva).",
+            "Porque quitar stopwords al inicio duplica la longitud del texto y altera los pesos de Bag of Words."
+          ],
+          "correct": 2,
+          "feedback": "La lista española de NLTK contiene 'no', 'ni' y 'nada'. Si se filtran antes de marcar negaciones, la frase queda como ['fanesca', 'rica'] → 'fanesc ric', invirtiendo su sentimiento a positivo. Al unir primero 'no_rica', sobrevive al filtro."
+        },
+        {
+          "id": "s14-nl-011",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Cómo funciona el paso de negaciones sobre «no estuvo nada rica, el lugar estuvo oscuro»?",
+          "options": [
+            "Borra las palabras restantes hasta el final tras detectar 'no'.",
+            "Une 'no_' a la siguiente palabra con contenido tras saltar stopwords y corta en la coma.",
+            "Asigna directamente un prefijo 'no_' a las stopwords intermedias para conservar 'no_estuvo'.",
+            "Reemplaza cada negación por un token numérico -1 que CountVectorizer multiplica por el peso."
+          ],
+          "correct": 1,
+          "feedback": "Al ver una negación ('no', 'ni', 'nada', 'nunca', 'jamas', 'tampoco'), activa negar=True, ignora stopwords puente ('estuvo'), antepone 'no_' a la siguiente palabra con contenido ('no_rica'), apaga negar, y corta por cláusula en [,.;:!?] para no contaminar 'el lugar'."
+        },
+        {
+          "id": "s14-nl-012",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Sobre las stopwords en español (NLTK), ¿cuál afirmación es correcta?",
+          "options": [
+            "Contienen artículos y verbos muy frecuentes junto con 'nunca' y 'jamas', pero excluyen 'no'.",
+            "Incluyen palabras específicas como 'fanesca' y 'mesero'.",
+            "Son palabras vacías frecuentes; NLTK incluye 'no/ni/nada', pero no 'nunca/jamas/tampoco'.",
+            "Se almacenan en una lista ordenada alfabéticamente para que TF-IDF las ignore mediante max_features."
+          ],
+          "correct": 2,
+          "feedback": "Las stopwords (artículos, preposiciones, pronombres, formas de ser/estar/haber) tienen 313 entradas en NLTK (306 tras quitar tildes y duplicados, guardadas en set). Incluye 'no', 'ni' y 'nada', pero NO 'nunca', 'jamas' ni 'tampoco'."
+        },
+        {
+          "id": "s14-nl-013",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué es un 'stem' y qué limitación muestra el stemming al procesar 'comida' y 'comimos'?",
+          "options": [
+            "Es la forma exacta del diccionario real de la RAE; nunca confunde sustantivos con verbos.",
+            "Es el prefijo 'no_' añadido a adjetivos negados.",
+            "Es la frecuencia inversa de un término; asigna igual peso a palabras raras y palabras muy comunes.",
+            "Es la raíz recortada sin exigir palabra real; puede unir términos distintos como 'com'."
+          ],
+          "correct": 3,
+          "feedback": "El stemming recorta sufijos por reglas hasta obtener una raíz (stem) que unifica variantes (rico/rica/ricos → ric) sin tener que ser palabra válida. Su límite es no distinguir categoría gramatical: 'comida' (sustantivo) y 'comimos' (verbo) dan ambos 'com'."
+        },
+        {
+          "id": "s14-nl-014",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿En qué se diferencian principalmente el stemming y la lematización?",
+          "options": [
+            "El stemming recorta sufijos por reglas rápidas; la lematización usa diccionario y gramática.",
+            "El stemming usa diccionario y análisis gramatical (spaCy); la lematización solo recorta sufijos (NLTK).",
+            "El stemming devuelve formas reales como 'comer'; la lematización produce raíces cortadas como 'com'.",
+            "La lematización siempre es más veloz que el stemming."
+          ],
+          "correct": 0,
+          "feedback": "Stemming (ej. SnowballStemmer de NLTK) recorta sufijos con reglas muy rápidas produciendo raíces truncadas ('com', 'ric'). Lematización (ej. spaCy) usa diccionario + análisis gramatical dando lemas reales ('comer', 'rico'), más lenta."
+        },
+        {
+          "id": "s14-nl-015",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué representa un vector de Bag of Words (BoW) para un documento?",
+          "options": [
+            "La secuencia de índices de cada token según su orden.",
+            "Un vector con la frecuencia de cada palabra del vocabulario, sin importar el orden.",
+            "Un promedio ponderado de los coeficientes aprendidos por Regresión Logística sobre el corpus.",
+            "Una matriz densa que guarda exclusivamente los 5 términos con mayor frecuencia inversa."
+          ],
+          "correct": 1,
+          "feedback": "BoW representa cada documento por el conteo de apariciones de cada palabra del vocabulario (ordenado alfabéticamente en scikit-learn), perdiendo el orden («no ric fri» y «fri no ric» producen idéntico vector)."
+        },
+        {
+          "id": "s14-nl-016",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En scikit-learn, ¿para qué sirve CountVectorizer() y qué hacen sus parámetros token_pattern y binary=True?",
+          "options": [
+            "Ejecuta stemming en español; token_pattern elimina tildes y binary=True divide en train/test.",
+            "Calcula pesos TF-IDF suavizados; token_pattern ignora la '_' y binary=True normaliza L2.",
+            "Elimina stopwords por defecto; token_pattern exige 3 letras.",
+            "Construye la matriz BoW; acepta '_' ('no_ric') y binary=True marca 1 o 0 sin contar."
+          ],
+          "correct": 3,
+          "feedback": "CountVectorizer() genera el vocabulario y la matriz de conteos BoW. Su token_pattern por defecto acepta tokens de 2+ caracteres incluyendo '_' (conserva 'no_ric'), y binary=True registra 1 si aparece y 0 si no (en lugar de contar)."
+        },
+        {
+          "id": "s14-nl-017",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué tres limitaciones tiene Bag of Words que motivan usar TF-IDF?",
+          "options": [
+            "No soporta '_', exige GPUs y solo admite texto en inglés.",
+            "Asigna peso 0 a las palabras más frecuentes del documento y aumenta la varianza con normalización L2.",
+            "Todas las palabras pesan igual, se pierde el orden y genera matrices grandes y dispersas.",
+            "Exige conocer de antemano cuántas reseñas positivas existen y falla si el vocabulario supera 100 stems."
+          ],
+          "correct": 2,
+          "feedback": "En BoW: 1) palabras comunes como 'meser' pesan igual que 'delici', 2) se pierde el orden ('meser lent' == 'lent meser') y 3) cada término único crea una columna nueva produciendo matrices grandes y mayoritariamente llenas de ceros (dispersas)."
+        },
+        {
+          "id": "s14-nl-018",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué calcula TF-IDF y qué efecto tienen el suavizado (+1) y la normalización L2 en TfidfVectorizer()?",
+          "options": [
+            "Pondera palabras frecuentes en el doc y raras en el corpus; +1 evita idf=0 y L2 iguala longitudes.",
+            "Da mayor peso a palabras frecuentes en todo el corpus; el +1 fuerza que idf valga 0 en palabras comunes.",
+            "Cuenta solo cuántas veces aparece cada palabra en un documento.",
+            "Multiplica tf por df(t) directamente; la normalización L2 convierte cada reseña en un escalar entero."
+          ],
+          "correct": 0,
+          "feedback": "TF-IDF = tf × idf premia términos característicos del documento (raros en el corpus). En sklearn, smooth_idf=True usa ln((1+N)/(1+df))+1 evitando idf=0, y norm='l2' hace que todo vector tenga norma 1 para comparar reseñas cortas y largas."
+        },
+        {
+          "id": "s14-nl-019",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Con N=3 documentos («enceboll ric ric», «enceboll fri», «servici lent fri»), ¿por qué en el doc 3 'fri' recibe peso TF-IDF 0.47 y 'lent' recibe 0.62?",
+          "options": [
+            "Porque 'lent' aparece dos veces en el documento 3 mientras que 'fri' aparece una sola vez.",
+            "Porque 'fri' aparece en 2 documentos (idf 1.29) y 'lent' solo en 1 (idf 1.69).",
+            "Porque el vectorizador asigna menor peso al final del texto.",
+            "Porque 'lent' tiene cuatro letras y 'fri' solo tres, influyendo en la norma L2."
+          ],
+          "correct": 1,
+          "feedback": "Aunque en doc 3 ambas tienen tf=1, 'fri' aparece en 2 de los 3 documentos (idf = ln(4/3)+1 = 1.29), mientras que 'lent' aparece solo en 1 (idf = ln(4/2)+1 = 1.69). En BoW ambas valían 1; TF-IDF distingue la más rara."
+        },
+        {
+          "id": "s14-nl-020",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "La regla simple 'no_ + siguiente palabra' falla en «sin sabor» (0.47) y «no estuvo tan rica» (→ no_tan ric, 0.70). ¿Cómo se corrigen estos límites?",
+          "options": [
+            "Eliminando stopwords del todo y usando K-Means.",
+            "Cambiando CountVectorizer por TfidfVectorizer con sublinear_tf=True y use_idf=False para atenuar repeticiones.",
+            "Quitando el prefijo 'no_' durante el stemming y entrenando únicamente con un 20% del dataset de prueba.",
+            "Añadiendo 'sin/poco' a NEGACIONES, saltando 'tan' y usando bigramas (1, 2)."
+          ],
+          "correct": 3,
+          "feedback": "Los límites del paso 3 se mitigan ampliando NEGACIONES ('sin', 'poco'), añadiendo intensificadores ('tan', 'tanto') para saltarlos antes de negar el adjetivo, y usando bigramas ngram_range=(1, 2) para que el modelo vea pares como 'no_tan ric'."
+        },
+        {
+          "id": "s14-nl-021",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A1 del taller se ejecuta al inicio:\n```python\nnltk.download('punkt', quiet=True)\nnltk.download('punkt_tab', quiet=True)\nnltk.download('stopwords', quiet=True)\n```\n¿Qué ocurre en Colab si se omite este bloque antes de llamar a word_tokenize() o stopwords.words('spanish')?",
+          "options": [
+            "Lanza un LookupError por falta de recursos lingüísticos descargados.",
+            "Descarga automáticamente todos los paquetes del español la primera vez sin lanzar ninguna excepción.",
+            "Devuelve listas vacías en tokenizar() y usa por defecto las stopwords del idioma inglés sin advertir.",
+            "Falla al importar SnowballStemmer con un ModuleNotFoundError aunque NLTK esté instalado."
+          ],
+          "correct": 0,
+          "feedback": "En Google Colab cada sesión nueva inicia sin los datos auxiliares de idioma de NLTK; si no se descargan 'punkt', 'punkt_tab' y 'stopwords', word_tokenize() o stopwords.words('spanish') lanzan LookupError."
+        },
+        {
+          "id": "s14-nl-022",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Observa el Bloque A3 del cuaderno:\n```python\nTILDES = str.maketrans('áéíóúü', 'aeiouu')\ndef normalizar(texto):\n    texto = texto.lower()\n    texto = texto.translate(TILDES)\n    texto = re.sub(r'[^\\w\\s]', '', texto)\n    return texto\n```\nAl pasar «¡Mañana SÍ, atención!!! 👎», ¿qué conserva exactamente re.sub(r'[^\\w\\s]', '', texto)?",
+          "options": [
+            "Solo letras ASCII a-z y espacios, borrando la 'ñ'.",
+            "Únicamente signos de puntuación repetidos mientras mantiene emojis Unicode y letras con tilde.",
+            "Letras (incluida la 'ñ'), dígitos, '_' y espacios; elimina signos y el emoji.",
+            "Todas las palabras excepto la 'ñ', que es reemplazada por 'n' mediante el patrón \\w."
+          ],
+          "correct": 2,
+          "feedback": "En expresiones regulares, \\w coincide con letras (incluida la ñ tras quitar tildes con TILDES), dígitos y '_', y \\s con espacios. [^\\w\\s] significa 'todo lo que NO sea letra, dígito, _ o espacio', borrando signos ¡!, comas y emojis."
+        },
+        {
+          "id": "s14-nl-023",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A5 se construye la lista de palabras vacías así:\n```python\nlista_stopwords = {w.translate(TILDES) for w in stopwords.words('spanish')}\n```\n¿Por qué se aplica .translate(TILDES) y por qué se guarda en un conjunto `{...}` (306 elementos)?",
+          "options": [
+            "Para eliminar negaciones de NLTK y ordenar alfabéticamente.",
+            "Para coincidir con texto ya sin tildes (ej. 'mas') y acelerar búsquedas en set.",
+            "Porque SnowballStemmer solo acepta un set sin tildes como parámetro de entrada obligatorio al instanciarse.",
+            "Para reducir 313 palabras a 156 stems antes de entrenar CountVectorizer() en la Parte A del taller."
+          ],
+          "correct": 1,
+          "feedback": "Como normalizar() ya quitó las tildes al texto, una stopword como 'más' quedaría sin filtrar si no se quita también su tilde en lista_stopwords (pasando de 313 entradas con duplicados tras quitar tildes a 306 en un set de búsqueda O(1))."
+        },
+        {
+          "id": "s14-nl-024",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A9 se ejecuta:\n```python\nvec_bow = CountVectorizer()\nX_train_bow = vec_bow.fit_transform(X_train)\nX_test_bow  = vec_bow.transform(X_test)\n```\nSi X_train_bow tiene forma (480, 156) y X_test contiene un stem nuevo que nunca apareció en X_train, ¿qué ocurre?",
+          "options": [
+            "CountVectorizer amplía automáticamente a 157 columnas para incluir la palabra nueva del test.",
+            "transform(X_test) lanza un ValueError por vocabulario desconocido.",
+            "La palabra nueva recibe un peso IDF máximo igual a 6.08 para compensar su rareza en el corpus.",
+            "La palabra nueva de X_test se ignora; el vocabulario queda fijo en 156 stems."
+          ],
+          "correct": 3,
+          "feedback": "fit_transform(X_train) aprende únicamente los 156 stems del entrenamiento (evitando fuga de datos). transform(X_test) usa ese vocabulario fijo e ignora cualquier palabra nueva que aparezca en el conjunto de prueba."
+        },
+        {
+          "id": "s14-nl-025",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A11, al inspeccionar la primera reseña preprocesada (`amig pesc encoc fri salon incomod molest`, todas con tf=1), `molest` obtiene peso 0.469 y `salon` 0.293. ¿Por qué difieren sus pesos TF-IDF?",
+          "options": [
+            "Porque 'molest' aparece en menos reseñas del corpus (idf mayor) que 'salon' (más común).",
+            "Porque 'molest' está al final de la cadena y TfidfVectorizer pondera según la posición del token.",
+            "Porque LogisticRegression asigna coeficientes más altos al final.",
+            "Porque en esa reseña 'salon' aparece en la lista de stopwords de NLTK y se divide entre 2."
+          ],
+          "correct": 0,
+          "feedback": "Cuando todos los términos presentes en una reseña tienen tf=1, la diferencia en el vector TF-IDF proviene exclusivamente del idf: 'molest' es más rara en el corpus (idf alto → peso 0.469) y 'salon' es más frecuente (idf menor → 0.293)."
+        },
+        {
+          "id": "s14-nl-026",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A12 se inspecciona:\n```python\ncoef = pd.Series(clf_tfidf.coef_[0], index=vec_tfidf.get_feature_names_out())\n```\nEl stem `cinc` aparece primero entre los que empujan hacia POSITIVA junto a `exquisit` y `tranquil`. ¿Qué revela esto?",
+          "options": [
+            "Que 'cinc' es un error de tokenización producido por los signos.",
+            "Que procede de 'cinco estrellas' en positivas, mostrando un atajo propio del corpus simulado.",
+            "Que LogisticRegression invierte los signos y asigna coeficientes positivos a reseñas negativas.",
+            "Que get_feature_names_out() devuelve el vocabulario ordenado de mayor a menor frecuencia absoluta."
+          ],
+          "correct": 1,
+          "feedback": "coef_[0] guarda el peso aprendido por cada stem (en orden alfabético de get_feature_names_out()). 'cinc' proviene de la frase fija 'cinco estrellas', solo presente en reseñas positivas simuladas, actuando como atajo aunque 'cinco' no exprese sentimiento."
+        },
+        {
+          "id": "s14-nl-027",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque B4 (Dataset B) se conserva `'no'` suelto con `stops_sin_neg = lista_stopwords - negaciones`, subiendo F1 macro de 0.883 a 0.916. ¿Por qué sigue fallando en «La comida no estuvo nada mal»?",
+          "options": [
+            "Porque TfidfVectorizer borra cualquier palabra de dos letras.",
+            "Porque al restar 'negaciones', 'stops_sin_neg' vuelve a eliminar 'mal' y deja solo el stem 'com'.",
+            "Porque ve 'no', 'nad' y 'mal' sueltos sin saber qué palabra niega, acumulando peso negativo.",
+            "Porque 'nada' no se incluyó en el conjunto negaciones del Bloque B4 y desaparece en el filtro."
+          ],
+          "correct": 2,
+          "feedback": "Aunque 'no' y 'nad' sobreviven sueltos, TF-IDF y BoW no representan orden ni alcance sintáctico: suman por separado tokens típicamente negativos ('no', 'nad', 'mal') sin saber que 'no' invierte a 'mal', errando reseñas positivas con doble negación."
+        },
+        {
+          "id": "s14-nl-028",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Con `preprocesar_neg()` del Bloque B5/C1:\n```python\nfor clausula in re.split(r'[,.;:!?]', texto):\n    tokens = tokenizar(normalizar(clausula))\n    tokens = marcar_negaciones(tokens, stops)\n    tokens = eliminar_stopwords(tokens, stops)\n    salida += aplicar_stemming(tokens)\n```\n¿Qué resultado devuelve para `'El tigrillo no estuvo rico para nada, el lugar estuvo oscuro'` y por qué usa `re.split`?",
+          "options": [
+            "'tigrill no_ric no_lug oscur'; 'nada' pasa la negación.",
+            "'tigrill ric lug oscur', porque primero borra 'no' y 'nada' antes de tokenizar cada palabra.",
+            "'tigrill no_estuv ric lug oscur', porque la negación se pega siempre al primer verbo de la oración.",
+            "'tigrill no_ric lug oscur'; re.split corta en signos para que 'nada' no niegue 'lugar'."
+          ],
+          "correct": 3,
+          "feedback": "Sin cortar en cláusulas con re.split(r'[,.;:!?]', texto), el 'nada' antes de la coma activaría negar=True y la siguiente palabra ('lugar') quedaría como 'no_lug'. Al separar cláusulas, se obtiene exactamente 'tigrill no_ric lug oscur'."
+        },
+        {
+          "id": "s14-nl-029",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque B6/C1, de los 10 errores de TF-IDF en el Dataset A básico solo 4 tenían `'no'`, pero al añadir el Paso 3 los errores bajan de 10 a 3. ¿Cómo corrige incluso reseñas sin negación?",
+          "options": [
+            "Al separar 'no_fresc', los stems positivos puros quedan limpios y mejoran sus coeficientes.",
+            "Porque el paso 3 aumenta de 156 a 186 las iteraciones máximas de LogisticRegression.",
+            "Porque TfidfVectorizer reasigna automáticamente idf=0 a todas las reseñas del conjunto de prueba.",
+            "Porque eliminar la negación duplica las muestras de entrenamiento de 480 a 960 filas totales."
+          ],
+          "correct": 0,
+          "feedback": "Al aislar las apariciones negadas en tokens aparte (no_fresc, no_ric), los stems originales (fresc, ric) ya no aparecen en reseñas negativas donde antes estaban negados; así sus coeficientes positivos se vuelven más precisos para todo el corpus."
+        },
+        {
+          "id": "s14-nl-030",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En los Bloques C2 y C3 se entrena y exporta:\n```python\nmodelo_final = Pipeline([\n    ('tfidf', TfidfVectorizer()),\n    ('clf', LogisticRegression(max_iter=1000, random_state=42))])\nmodelo_final.fit(df['texto_final'], df['sentimiento'])\njoblib.dump(modelo_final, 'modelo_sentimiento.pkl')\n```\nAl cargar el `.pkl` con reseñas nuevas, ¿qué ocurre si se olvida llamar a `preprocesar()`?",
+          "options": [
+            "El Pipeline ejecuta normalizar() y marcar_negaciones() por dentro.",
+            "Las palabras crudas no coinciden con los stems del vocabulario y predice sin señal real (0.48).",
+            "predict_proba() lanza un LookupError porque NLTK exige descargar 'punkt' dentro del archivo .pkl.",
+            "TfidfVectorizer reentrena su vocabulario de 187 stems usando únicamente las reseñas nuevas recibidas."
+          ],
+          "correct": 1,
+          "feedback": "modelo_sentimiento.pkl guarda el vectorizador (vocabulario de 187 stems e idf) y la regresión logística, pero NO guarda preprocesar() ni marcar_negaciones(). Si se pasa texto crudo ('hornado', 'rico'), no coincide con 'horn' ni 'no_ric', dando P(positiva)=0.48 sin información."
         }
       ]
     },
@@ -17276,6 +17700,450 @@ window.QUIZ_DATA = {
           ],
           "correct": 3,
           "feedback": "modelo_credito.keras guarda arquitectura, pesos, compile() y optimizador en formato nativo; como la red no está dentro de un Pipeline de scikit-learn, el StandardScaler se guarda aparte con joblib. Para 1 cliente, predict() retorna shape (1, 1), por lo que [0, 0] extrae la probabilidad escalar."
+        }
+      ]
+    },
+    {
+      "id": "semana14_nlp_preprocesamiento",
+      "titulo": "Semana 14 · NLP y Preprocesamiento",
+      "categorias": [
+        {
+          "value": "all",
+          "label": "Todas (Semana 14 · NLP)"
+        },
+        {
+          "value": "semana14nlp",
+          "label": "Semana 14 · NLP y Preprocesamiento (30)"
+        },
+        {
+          "value": "incorrect",
+          "label": "Solo Preguntas Erradas"
+        },
+        {
+          "value": "bookmarked",
+          "label": "Solo Preguntas Marcadas"
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "s14-nl-001",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿En qué consiste la clasificación de sentimiento y cómo se implementa en el curso?",
+          "options": [
+            "Asigna polaridad positiva o negativa a un texto tras preprocesarlo, vectorizarlo y entrenar ML.",
+            "Agrupa reseñas no etiquetadas con K-Means para descubrir temas latentes.",
+            "Traduce opiniones de varios idiomas a inglés antes de contar únicamente signos de exclamación y emojis.",
+            "Calcula el error cuadrático medio entre la longitud en palabras de cada reseña y un puntaje continuo."
+          ],
+          "correct": 0,
+          "feedback": "La clasificación de sentimiento es aprendizaje supervisado (binario en la clase: 1 = positiva, 0 = negativa): cada reseña pasa por un pipeline de limpieza, se vectoriza (BoW o TF-IDF) y se clasifica con un modelo como Regresión Logística."
+        },
+        {
+          "id": "s14-nl-002",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué estudia el Procesamiento de Lenguaje Natural (NLP)?",
+          "options": [
+            "El diseño de GPUs para entrenar redes convolucionales en imágenes.",
+            "Las técnicas de compresión sin pérdida para almacenar archivos CSV de texto en bases de datos SQL.",
+            "El campo de la IA que permite analizar, comprender y generar lenguaje humano en texto o voz.",
+            "El conjunto de reglas estadísticas para detectar valores atípicos en series numéricas financieras."
+          ],
+          "correct": 2,
+          "feedback": "NLP (Natural Language Processing) es el área de la IA dedicada a que un programa pueda leer, analizar, comprender y generar lenguaje humano (ya sea texto o voz) de forma útil."
+        },
+        {
+          "id": "s14-nl-003",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Cuál de los siguientes grupos reúne únicamente aplicaciones típicas de NLP?",
+          "options": [
+            "Segmentación de píxeles, filtrado de spam y reducción con PCA.",
+            "Traducción automática, detección de objetos con YOLO y clustering espacial mediante DBSCAN.",
+            "Asistentes conversacionales, predicción numérica de precios con MSE y búsqueda en rejilla GridSearchCV.",
+            "Análisis de sentimiento, filtrado de spam, traducción automática y asistentes conversacionales."
+          ],
+          "correct": 3,
+          "feedback": "Las cuatro aplicaciones destacadas de NLP en clase son: análisis de sentimiento (reseñas), filtrado de spam (correos), traducción automática (DeepL, Google Translate) y asistentes conversacionales (ChatGPT, Gemini, Claude)."
+        },
+        {
+          "id": "s14-nl-004",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En NLP, «el banco está lleno» (dinero vs. parque), «rico/rica/ricos» y «RICO!!!» ilustran respectivamente tres dificultades del texto:",
+          "options": [
+            "Ruido, ambigüedad y variación de forma.",
+            "Ambigüedad, variación de forma y ruido en el lenguaje natural.",
+            "Variación de forma, ruido y ambigüedad, que impiden aplicar StandardScaler al texto.",
+            "Ambigüedad, ruido y sobreajuste léxico al entrenar una regresión logística binaria."
+          ],
+          "correct": 1,
+          "feedback": "Son los tres retos del lenguaje natural para un modelo: ambigüedad (una palabra cambia según contexto), variación de forma (rico/rica/ricos parecen distintas) y ruido (mayúsculas, signos, emojis y tildes)."
+        },
+        {
+          "id": "s14-nl-005",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Dado que los modelos clásicos de ML solo operan con números, ¿cómo se resuelve el procesamiento de texto crudo?",
+          "options": [
+            "Se ordena alfabéticamente cada reseña y se convierte a código ASCII.",
+            "Se reemplaza cada oración por su cantidad total de caracteres y se normaliza con StandardScaler.",
+            "Se aplica un pipeline de preprocesamiento y luego se vectoriza.",
+            "Se entrena primero la regresión logística sobre el texto crudo para que aprenda a ignorar signos y tildes."
+          ],
+          "correct": 2,
+          "feedback": "Primero un pipeline de preprocesamiento limpia y unifica el texto (normalización, tokenización, negaciones, stopwords y stemming), y después una técnica de vectorización (BoW o TF-IDF) lo transforma en vectores numéricos."
+        },
+        {
+          "id": "s14-nl-006",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Cuál es la secuencia correcta de los 7 pasos del pipeline completo desde el texto crudo hasta la predicción?",
+          "options": [
+            "Normalización → Tokenización → Negaciones → Stopwords → Stemming → Vectorización → Modelo ML",
+            "Tokenización → Normalización → Stopwords → Negaciones → Stemming → Vectorización → Modelo ML",
+            "Normalización → Tokenización → Stopwords → Negaciones → Stemming → Vectorización → Modelo ML",
+            "Normalización → Negaciones → Tokenización → Stemming → Vectorización → Modelo ML"
+          ],
+          "correct": 0,
+          "feedback": "Los 7 pasos son: 1) Normalización, 2) Tokenización, 3) Negaciones (antes de stopwords), 4) Stopwords, 5) Stemming, 6) Vectorización (BoW/TF-IDF) y 7) Modelo de ML (Regresión Logística)."
+        },
+        {
+          "id": "s14-nl-007",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el vocabulario de NLP aplicado al taller (600 reseñas), ¿qué significan los términos 'documento' y 'corpus'?",
+          "options": [
+            "Documento: conjunto de 600 reseñas; corpus: cada stem único.",
+            "Documento: el archivo .pkl exportado; corpus: únicamente las reseñas del conjunto de prueba.",
+            "Documento: cada columna del vector TF-IDF; corpus: la lista de stopwords del idioma español.",
+            "Documento: cada reseña analizada; corpus: el conjunto total de reseñas."
+          ],
+          "correct": 3,
+          "feedback": "Un documento es cada texto individual que se analiza (en el taller, una reseña), mientras que el corpus es el conjunto completo de documentos (las 600 reseñas del dataset)."
+        },
+        {
+          "id": "s14-nl-008",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué transformaciones realiza exactamente el paso de normalización sobre una reseña?",
+          "options": [
+            "Divide el texto en palabras y quita artículos y verbos.",
+            "Pasa todo a minúsculas, quita tildes (conservando ñ) y borra signos y emojis.",
+            "Recorta sufijos de cada palabra para dejar su raíz común mediante SnowballStemmer.",
+            "Une cada negación con la siguiente palabra usando 'no_' antes de eliminar signos de puntuación."
+          ],
+          "correct": 1,
+          "feedback": "La normalización convierte el texto a minúsculas (.lower()), quita tildes y diéresis con translate(TILDES) preservando la ñ, y elimina puntuación y emojis con re.sub(r'[^\\w\\s]', '', texto)."
+        },
+        {
+          "id": "s14-nl-009",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué hace la tokenización y qué ventaja ofrece word_tokenize() de NLTK frente a texto.split()?",
+          "options": [
+            "Segmenta el texto en tokens; word_tokenize maneja mejor signos residuales.",
+            "Elimina palabras vacías de la oración; word_tokenize además traduce tildes automáticamente.",
+            "Convierte cada frase en un vector TF-IDF; word_tokenize ordena las columnas alfabéticamente.",
+            "Extrae la raíz gramatical de verbos y adjetivos; word_tokenize evita usar SnowballStemmer."
+          ],
+          "correct": 0,
+          "feedback": "Tokenizar segmenta un texto en unidades mínimas llamadas tokens (palabras en clasificación de texto). Sobre texto ya normalizado coincide con split(), pero word_tokenize(..., language='spanish') es más robusto si quedan signos."
+        },
+        {
+          "id": "s14-nl-010",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué si se eliminan las stopwords ANTES de tratar las negaciones, la reseña «La fanesca no estuvo nada rica» se clasifica mal?",
+          "options": [
+            "Porque quitar stopwords antes convierte 'fanesca' en una raíz desconocida.",
+            "Porque el stemmer de NLTK solo reconoce palabras negadas si aún conservan los artículos 'la' y 'el'.",
+            "Porque NLTK incluye 'no' y 'nada' en stopwords, dejando 'fanesca rica' (parece positiva).",
+            "Porque quitar stopwords al inicio duplica la longitud del texto y altera los pesos de Bag of Words."
+          ],
+          "correct": 2,
+          "feedback": "La lista española de NLTK contiene 'no', 'ni' y 'nada'. Si se filtran antes de marcar negaciones, la frase queda como ['fanesca', 'rica'] → 'fanesc ric', invirtiendo su sentimiento a positivo. Al unir primero 'no_rica', sobrevive al filtro."
+        },
+        {
+          "id": "s14-nl-011",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Cómo funciona el paso de negaciones sobre «no estuvo nada rica, el lugar estuvo oscuro»?",
+          "options": [
+            "Borra las palabras restantes hasta el final tras detectar 'no'.",
+            "Une 'no_' a la siguiente palabra con contenido tras saltar stopwords y corta en la coma.",
+            "Asigna directamente un prefijo 'no_' a las stopwords intermedias para conservar 'no_estuvo'.",
+            "Reemplaza cada negación por un token numérico -1 que CountVectorizer multiplica por el peso."
+          ],
+          "correct": 1,
+          "feedback": "Al ver una negación ('no', 'ni', 'nada', 'nunca', 'jamas', 'tampoco'), activa negar=True, ignora stopwords puente ('estuvo'), antepone 'no_' a la siguiente palabra con contenido ('no_rica'), apaga negar, y corta por cláusula en [,.;:!?] para no contaminar 'el lugar'."
+        },
+        {
+          "id": "s14-nl-012",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Sobre las stopwords en español (NLTK), ¿cuál afirmación es correcta?",
+          "options": [
+            "Contienen artículos y verbos muy frecuentes junto con 'nunca' y 'jamas', pero excluyen 'no'.",
+            "Incluyen palabras específicas como 'fanesca' y 'mesero'.",
+            "Son palabras vacías frecuentes; NLTK incluye 'no/ni/nada', pero no 'nunca/jamas/tampoco'.",
+            "Se almacenan en una lista ordenada alfabéticamente para que TF-IDF las ignore mediante max_features."
+          ],
+          "correct": 2,
+          "feedback": "Las stopwords (artículos, preposiciones, pronombres, formas de ser/estar/haber) tienen 313 entradas en NLTK (306 tras quitar tildes y duplicados, guardadas en set). Incluye 'no', 'ni' y 'nada', pero NO 'nunca', 'jamas' ni 'tampoco'."
+        },
+        {
+          "id": "s14-nl-013",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué es un 'stem' y qué limitación muestra el stemming al procesar 'comida' y 'comimos'?",
+          "options": [
+            "Es la forma exacta del diccionario real de la RAE; nunca confunde sustantivos con verbos.",
+            "Es el prefijo 'no_' añadido a adjetivos negados.",
+            "Es la frecuencia inversa de un término; asigna igual peso a palabras raras y palabras muy comunes.",
+            "Es la raíz recortada sin exigir palabra real; puede unir términos distintos como 'com'."
+          ],
+          "correct": 3,
+          "feedback": "El stemming recorta sufijos por reglas hasta obtener una raíz (stem) que unifica variantes (rico/rica/ricos → ric) sin tener que ser palabra válida. Su límite es no distinguir categoría gramatical: 'comida' (sustantivo) y 'comimos' (verbo) dan ambos 'com'."
+        },
+        {
+          "id": "s14-nl-014",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿En qué se diferencian principalmente el stemming y la lematización?",
+          "options": [
+            "El stemming recorta sufijos por reglas rápidas; la lematización usa diccionario y gramática.",
+            "El stemming usa diccionario y análisis gramatical (spaCy); la lematización solo recorta sufijos (NLTK).",
+            "El stemming devuelve formas reales como 'comer'; la lematización produce raíces cortadas como 'com'.",
+            "La lematización siempre es más veloz que el stemming."
+          ],
+          "correct": 0,
+          "feedback": "Stemming (ej. SnowballStemmer de NLTK) recorta sufijos con reglas muy rápidas produciendo raíces truncadas ('com', 'ric'). Lematización (ej. spaCy) usa diccionario + análisis gramatical dando lemas reales ('comer', 'rico'), más lenta."
+        },
+        {
+          "id": "s14-nl-015",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué representa un vector de Bag of Words (BoW) para un documento?",
+          "options": [
+            "La secuencia de índices de cada token según su orden.",
+            "Un vector con la frecuencia de cada palabra del vocabulario, sin importar el orden.",
+            "Un promedio ponderado de los coeficientes aprendidos por Regresión Logística sobre el corpus.",
+            "Una matriz densa que guarda exclusivamente los 5 términos con mayor frecuencia inversa."
+          ],
+          "correct": 1,
+          "feedback": "BoW representa cada documento por el conteo de apariciones de cada palabra del vocabulario (ordenado alfabéticamente en scikit-learn), perdiendo el orden («no ric fri» y «fri no ric» producen idéntico vector)."
+        },
+        {
+          "id": "s14-nl-016",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En scikit-learn, ¿para qué sirve CountVectorizer() y qué hacen sus parámetros token_pattern y binary=True?",
+          "options": [
+            "Ejecuta stemming en español; token_pattern elimina tildes y binary=True divide en train/test.",
+            "Calcula pesos TF-IDF suavizados; token_pattern ignora la '_' y binary=True normaliza L2.",
+            "Elimina stopwords por defecto; token_pattern exige 3 letras.",
+            "Construye la matriz BoW; acepta '_' ('no_ric') y binary=True marca 1 o 0 sin contar."
+          ],
+          "correct": 3,
+          "feedback": "CountVectorizer() genera el vocabulario y la matriz de conteos BoW. Su token_pattern por defecto acepta tokens de 2+ caracteres incluyendo '_' (conserva 'no_ric'), y binary=True registra 1 si aparece y 0 si no (en lugar de contar)."
+        },
+        {
+          "id": "s14-nl-017",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué tres limitaciones tiene Bag of Words que motivan usar TF-IDF?",
+          "options": [
+            "No soporta '_', exige GPUs y solo admite texto en inglés.",
+            "Asigna peso 0 a las palabras más frecuentes del documento y aumenta la varianza con normalización L2.",
+            "Todas las palabras pesan igual, se pierde el orden y genera matrices grandes y dispersas.",
+            "Exige conocer de antemano cuántas reseñas positivas existen y falla si el vocabulario supera 100 stems."
+          ],
+          "correct": 2,
+          "feedback": "En BoW: 1) palabras comunes como 'meser' pesan igual que 'delici', 2) se pierde el orden ('meser lent' == 'lent meser') y 3) cada término único crea una columna nueva produciendo matrices grandes y mayoritariamente llenas de ceros (dispersas)."
+        },
+        {
+          "id": "s14-nl-018",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué calcula TF-IDF y qué efecto tienen el suavizado (+1) y la normalización L2 en TfidfVectorizer()?",
+          "options": [
+            "Pondera palabras frecuentes en el doc y raras en el corpus; +1 evita idf=0 y L2 iguala longitudes.",
+            "Da mayor peso a palabras frecuentes en todo el corpus; el +1 fuerza que idf valga 0 en palabras comunes.",
+            "Cuenta solo cuántas veces aparece cada palabra en un documento.",
+            "Multiplica tf por df(t) directamente; la normalización L2 convierte cada reseña en un escalar entero."
+          ],
+          "correct": 0,
+          "feedback": "TF-IDF = tf × idf premia términos característicos del documento (raros en el corpus). En sklearn, smooth_idf=True usa ln((1+N)/(1+df))+1 evitando idf=0, y norm='l2' hace que todo vector tenga norma 1 para comparar reseñas cortas y largas."
+        },
+        {
+          "id": "s14-nl-019",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Con N=3 documentos («enceboll ric ric», «enceboll fri», «servici lent fri»), ¿por qué en el doc 3 'fri' recibe peso TF-IDF 0.47 y 'lent' recibe 0.62?",
+          "options": [
+            "Porque 'lent' aparece dos veces en el documento 3 mientras que 'fri' aparece una sola vez.",
+            "Porque 'fri' aparece en 2 documentos (idf 1.29) y 'lent' solo en 1 (idf 1.69).",
+            "Porque el vectorizador asigna menor peso al final del texto.",
+            "Porque 'lent' tiene cuatro letras y 'fri' solo tres, influyendo en la norma L2."
+          ],
+          "correct": 1,
+          "feedback": "Aunque en doc 3 ambas tienen tf=1, 'fri' aparece en 2 de los 3 documentos (idf = ln(4/3)+1 = 1.29), mientras que 'lent' aparece solo en 1 (idf = ln(4/2)+1 = 1.69). En BoW ambas valían 1; TF-IDF distingue la más rara."
+        },
+        {
+          "id": "s14-nl-020",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "La regla simple 'no_ + siguiente palabra' falla en «sin sabor» (0.47) y «no estuvo tan rica» (→ no_tan ric, 0.70). ¿Cómo se corrigen estos límites?",
+          "options": [
+            "Eliminando stopwords del todo y usando K-Means.",
+            "Cambiando CountVectorizer por TfidfVectorizer con sublinear_tf=True y use_idf=False para atenuar repeticiones.",
+            "Quitando el prefijo 'no_' durante el stemming y entrenando únicamente con un 20% del dataset de prueba.",
+            "Añadiendo 'sin/poco' a NEGACIONES, saltando 'tan' y usando bigramas (1, 2)."
+          ],
+          "correct": 3,
+          "feedback": "Los límites del paso 3 se mitigan ampliando NEGACIONES ('sin', 'poco'), añadiendo intensificadores ('tan', 'tanto') para saltarlos antes de negar el adjetivo, y usando bigramas ngram_range=(1, 2) para que el modelo vea pares como 'no_tan ric'."
+        },
+        {
+          "id": "s14-nl-021",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A1 del taller se ejecuta al inicio:\n```python\nnltk.download('punkt', quiet=True)\nnltk.download('punkt_tab', quiet=True)\nnltk.download('stopwords', quiet=True)\n```\n¿Qué ocurre en Colab si se omite este bloque antes de llamar a word_tokenize() o stopwords.words('spanish')?",
+          "options": [
+            "Lanza un LookupError por falta de recursos lingüísticos descargados.",
+            "Descarga automáticamente todos los paquetes del español la primera vez sin lanzar ninguna excepción.",
+            "Devuelve listas vacías en tokenizar() y usa por defecto las stopwords del idioma inglés sin advertir.",
+            "Falla al importar SnowballStemmer con un ModuleNotFoundError aunque NLTK esté instalado."
+          ],
+          "correct": 0,
+          "feedback": "En Google Colab cada sesión nueva inicia sin los datos auxiliares de idioma de NLTK; si no se descargan 'punkt', 'punkt_tab' y 'stopwords', word_tokenize() o stopwords.words('spanish') lanzan LookupError."
+        },
+        {
+          "id": "s14-nl-022",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Observa el Bloque A3 del cuaderno:\n```python\nTILDES = str.maketrans('áéíóúü', 'aeiouu')\ndef normalizar(texto):\n    texto = texto.lower()\n    texto = texto.translate(TILDES)\n    texto = re.sub(r'[^\\w\\s]', '', texto)\n    return texto\n```\nAl pasar «¡Mañana SÍ, atención!!! 👎», ¿qué conserva exactamente re.sub(r'[^\\w\\s]', '', texto)?",
+          "options": [
+            "Solo letras ASCII a-z y espacios, borrando la 'ñ'.",
+            "Únicamente signos de puntuación repetidos mientras mantiene emojis Unicode y letras con tilde.",
+            "Letras (incluida la 'ñ'), dígitos, '_' y espacios; elimina signos y el emoji.",
+            "Todas las palabras excepto la 'ñ', que es reemplazada por 'n' mediante el patrón \\w."
+          ],
+          "correct": 2,
+          "feedback": "En expresiones regulares, \\w coincide con letras (incluida la ñ tras quitar tildes con TILDES), dígitos y '_', y \\s con espacios. [^\\w\\s] significa 'todo lo que NO sea letra, dígito, _ o espacio', borrando signos ¡!, comas y emojis."
+        },
+        {
+          "id": "s14-nl-023",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A5 se construye la lista de palabras vacías así:\n```python\nlista_stopwords = {w.translate(TILDES) for w in stopwords.words('spanish')}\n```\n¿Por qué se aplica .translate(TILDES) y por qué se guarda en un conjunto `{...}` (306 elementos)?",
+          "options": [
+            "Para eliminar negaciones de NLTK y ordenar alfabéticamente.",
+            "Para coincidir con texto ya sin tildes (ej. 'mas') y acelerar búsquedas en set.",
+            "Porque SnowballStemmer solo acepta un set sin tildes como parámetro de entrada obligatorio al instanciarse.",
+            "Para reducir 313 palabras a 156 stems antes de entrenar CountVectorizer() en la Parte A del taller."
+          ],
+          "correct": 1,
+          "feedback": "Como normalizar() ya quitó las tildes al texto, una stopword como 'más' quedaría sin filtrar si no se quita también su tilde en lista_stopwords (pasando de 313 entradas con duplicados tras quitar tildes a 306 en un set de búsqueda O(1))."
+        },
+        {
+          "id": "s14-nl-024",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A9 se ejecuta:\n```python\nvec_bow = CountVectorizer()\nX_train_bow = vec_bow.fit_transform(X_train)\nX_test_bow  = vec_bow.transform(X_test)\n```\nSi X_train_bow tiene forma (480, 156) y X_test contiene un stem nuevo que nunca apareció en X_train, ¿qué ocurre?",
+          "options": [
+            "CountVectorizer amplía automáticamente a 157 columnas para incluir la palabra nueva del test.",
+            "transform(X_test) lanza un ValueError por vocabulario desconocido.",
+            "La palabra nueva recibe un peso IDF máximo igual a 6.08 para compensar su rareza en el corpus.",
+            "La palabra nueva de X_test se ignora; el vocabulario queda fijo en 156 stems."
+          ],
+          "correct": 3,
+          "feedback": "fit_transform(X_train) aprende únicamente los 156 stems del entrenamiento (evitando fuga de datos). transform(X_test) usa ese vocabulario fijo e ignora cualquier palabra nueva que aparezca en el conjunto de prueba."
+        },
+        {
+          "id": "s14-nl-025",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A11, al inspeccionar la primera reseña preprocesada (`amig pesc encoc fri salon incomod molest`, todas con tf=1), `molest` obtiene peso 0.469 y `salon` 0.293. ¿Por qué difieren sus pesos TF-IDF?",
+          "options": [
+            "Porque 'molest' aparece en menos reseñas del corpus (idf mayor) que 'salon' (más común).",
+            "Porque 'molest' está al final de la cadena y TfidfVectorizer pondera según la posición del token.",
+            "Porque LogisticRegression asigna coeficientes más altos al final.",
+            "Porque en esa reseña 'salon' aparece en la lista de stopwords de NLTK y se divide entre 2."
+          ],
+          "correct": 0,
+          "feedback": "Cuando todos los términos presentes en una reseña tienen tf=1, la diferencia en el vector TF-IDF proviene exclusivamente del idf: 'molest' es más rara en el corpus (idf alto → peso 0.469) y 'salon' es más frecuente (idf menor → 0.293)."
+        },
+        {
+          "id": "s14-nl-026",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A12 se inspecciona:\n```python\ncoef = pd.Series(clf_tfidf.coef_[0], index=vec_tfidf.get_feature_names_out())\n```\nEl stem `cinc` aparece primero entre los que empujan hacia POSITIVA junto a `exquisit` y `tranquil`. ¿Qué revela esto?",
+          "options": [
+            "Que 'cinc' es un error de tokenización producido por los signos.",
+            "Que procede de 'cinco estrellas' en positivas, mostrando un atajo propio del corpus simulado.",
+            "Que LogisticRegression invierte los signos y asigna coeficientes positivos a reseñas negativas.",
+            "Que get_feature_names_out() devuelve el vocabulario ordenado de mayor a menor frecuencia absoluta."
+          ],
+          "correct": 1,
+          "feedback": "coef_[0] guarda el peso aprendido por cada stem (en orden alfabético de get_feature_names_out()). 'cinc' proviene de la frase fija 'cinco estrellas', solo presente en reseñas positivas simuladas, actuando como atajo aunque 'cinco' no exprese sentimiento."
+        },
+        {
+          "id": "s14-nl-027",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque B4 (Dataset B) se conserva `'no'` suelto con `stops_sin_neg = lista_stopwords - negaciones`, subiendo F1 macro de 0.883 a 0.916. ¿Por qué sigue fallando en «La comida no estuvo nada mal»?",
+          "options": [
+            "Porque TfidfVectorizer borra cualquier palabra de dos letras.",
+            "Porque al restar 'negaciones', 'stops_sin_neg' vuelve a eliminar 'mal' y deja solo el stem 'com'.",
+            "Porque ve 'no', 'nad' y 'mal' sueltos sin saber qué palabra niega, acumulando peso negativo.",
+            "Porque 'nada' no se incluyó en el conjunto negaciones del Bloque B4 y desaparece en el filtro."
+          ],
+          "correct": 2,
+          "feedback": "Aunque 'no' y 'nad' sobreviven sueltos, TF-IDF y BoW no representan orden ni alcance sintáctico: suman por separado tokens típicamente negativos ('no', 'nad', 'mal') sin saber que 'no' invierte a 'mal', errando reseñas positivas con doble negación."
+        },
+        {
+          "id": "s14-nl-028",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Con `preprocesar_neg()` del Bloque B5/C1:\n```python\nfor clausula in re.split(r'[,.;:!?]', texto):\n    tokens = tokenizar(normalizar(clausula))\n    tokens = marcar_negaciones(tokens, stops)\n    tokens = eliminar_stopwords(tokens, stops)\n    salida += aplicar_stemming(tokens)\n```\n¿Qué resultado devuelve para `'El tigrillo no estuvo rico para nada, el lugar estuvo oscuro'` y por qué usa `re.split`?",
+          "options": [
+            "'tigrill no_ric no_lug oscur'; 'nada' pasa la negación.",
+            "'tigrill ric lug oscur', porque primero borra 'no' y 'nada' antes de tokenizar cada palabra.",
+            "'tigrill no_estuv ric lug oscur', porque la negación se pega siempre al primer verbo de la oración.",
+            "'tigrill no_ric lug oscur'; re.split corta en signos para que 'nada' no niegue 'lugar'."
+          ],
+          "correct": 3,
+          "feedback": "Sin cortar en cláusulas con re.split(r'[,.;:!?]', texto), el 'nada' antes de la coma activaría negar=True y la siguiente palabra ('lugar') quedaría como 'no_lug'. Al separar cláusulas, se obtiene exactamente 'tigrill no_ric lug oscur'."
+        },
+        {
+          "id": "s14-nl-029",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque B6/C1, de los 10 errores de TF-IDF en el Dataset A básico solo 4 tenían `'no'`, pero al añadir el Paso 3 los errores bajan de 10 a 3. ¿Cómo corrige incluso reseñas sin negación?",
+          "options": [
+            "Al separar 'no_fresc', los stems positivos puros quedan limpios y mejoran sus coeficientes.",
+            "Porque el paso 3 aumenta de 156 a 186 las iteraciones máximas de LogisticRegression.",
+            "Porque TfidfVectorizer reasigna automáticamente idf=0 a todas las reseñas del conjunto de prueba.",
+            "Porque eliminar la negación duplica las muestras de entrenamiento de 480 a 960 filas totales."
+          ],
+          "correct": 0,
+          "feedback": "Al aislar las apariciones negadas en tokens aparte (no_fresc, no_ric), los stems originales (fresc, ric) ya no aparecen en reseñas negativas donde antes estaban negados; así sus coeficientes positivos se vuelven más precisos para todo el corpus."
+        },
+        {
+          "id": "s14-nl-030",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En los Bloques C2 y C3 se entrena y exporta:\n```python\nmodelo_final = Pipeline([\n    ('tfidf', TfidfVectorizer()),\n    ('clf', LogisticRegression(max_iter=1000, random_state=42))])\nmodelo_final.fit(df['texto_final'], df['sentimiento'])\njoblib.dump(modelo_final, 'modelo_sentimiento.pkl')\n```\nAl cargar el `.pkl` con reseñas nuevas, ¿qué ocurre si se olvida llamar a `preprocesar()`?",
+          "options": [
+            "El Pipeline ejecuta normalizar() y marcar_negaciones() por dentro.",
+            "Las palabras crudas no coinciden con los stems del vocabulario y predice sin señal real (0.48).",
+            "predict_proba() lanza un LookupError porque NLTK exige descargar 'punkt' dentro del archivo .pkl.",
+            "TfidfVectorizer reentrena su vocabulario de 187 stems usando únicamente las reseñas nuevas recibidas."
+          ],
+          "correct": 1,
+          "feedback": "modelo_sentimiento.pkl guarda el vectorizador (vocabulario de 187 stems e idf) y la regresión logística, pero NO guarda preprocesar() ni marcar_negaciones(). Si se pasa texto crudo ('hornado', 'rico'), no coincide con 'horn' ni 'no_ric', dando P(positiva)=0.48 sin información."
         }
       ]
     }
