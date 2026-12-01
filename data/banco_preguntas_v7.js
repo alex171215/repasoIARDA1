@@ -5270,6 +5270,10 @@ window.QUIZ_DATA = {
           "label": "Semana 12 · Backpropagation y Optimización (30)"
         },
         {
+          "value": "semana13keras",
+          "label": "Semana 13 · Introducción a Keras (30)"
+        },
+        {
           "value": "incorrect",
           "label": "Solo Preguntas Erradas"
         },
@@ -11032,6 +11036,426 @@ window.QUIZ_DATA = {
           ],
           "correct": 1,
           "feedback": "La pérdida sobre el dataset completo es el indicador real de qué tan bien está aprendiendo el modelo. La pérdida de un mini-batch individual tiene alta varianza: puede ser accidentalmente baja o alta dependiendo de qué ejemplos cayeron en ese batch. Al calcular sobre todos los datos al final de cada época, se obtiene una medida estable y representativa que permite trazar curvas de aprendizaje informativas."
+        },
+        {
+          "id": "s13-kr-001",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué es TensorFlow y qué operaciones realiza bajo Keras?",
+          "options": [
+            "Una interfaz visual de Colab para diseñar capas sin código.",
+            "Una librería gráfica equivalente a Matplotlib para trazar curvas de pérdida.",
+            "Una biblioteca numérica que opera con tensores y calcula gradientes en CPU o GPU.",
+            "Un formato binario usado exclusivamente para guardar escaladores de scikit-learn en disco."
+          ],
+          "correct": 2,
+          "feedback": "TensorFlow (Google, 2015) es el motor numérico bajo Keras: opera con tensores (arreglos multidimensionales) y calcula automáticamente los gradientes ejecutándose en CPU o GPU."
+        },
+        {
+          "id": "s13-kr-002",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué caracteriza a Keras (especialmente desde Keras 3) frente a programar una red en NumPy?",
+          "options": [
+            "Automatiza forward, pérdida y backprop, y corre sobre TensorFlow, JAX o PyTorch.",
+            "Reemplaza las funciones de activación por reglas IF-THEN.",
+            "Elimina la necesidad de escalar variables numéricas antes de entrenar una red neuronal densa en Keras.",
+            "Solo procesa imágenes y texto secuencial, sin permitir datos tabulares provenientes de Pandas o NumPy."
+          ],
+          "correct": 0,
+          "feedback": "Keras (creado por François Chollet en 2015) es una API de alto nivel que automatiza forward, pérdida, backward y optimizador. Desde Keras 3 (2023) puede usar TensorFlow, JAX o PyTorch como motor."
+        },
+        {
+          "id": "s13-kr-003",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Cuál es el orden exacto de los 5 pasos del flujo de trabajo estándar en Keras?",
+          "options": [
+            "Compilar (.compile) → Definir (Sequential) → Predecir (.predict) → Entrenar (.fit) → Evaluar (.evaluate)",
+            "Definir (Sequential) → Compilar (.compile) → Entrenar (.fit) → Evaluar (.evaluate) → Predecir (.predict)",
+            "Definir (Sequential) → Entrenar (.fit) → Compilar (.compile) → Evaluar (.evaluate) → Predecir (.predict)",
+            "Definir → Evaluar → Compilar → Entrenar → Predecir"
+          ],
+          "correct": 1,
+          "feedback": "El flujo en Keras siempre sigue 5 pasos: 1) Definir la arquitectura con Sequential y Dense, 2) Compilar con compile(), 3) Entrenar con fit(), 4) Evaluar con evaluate() y 5) Predecir con predict()."
+        },
+        {
+          "id": "s13-kr-004",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Al diseñar una red para datos tabulares, ¿cómo se decide la cantidad de capas ocultas según las reglas prácticas?",
+          "options": [
+            "Siempre se empieza con 3 capas ocultas grandes y luego se eliminan según el tiempo de cómputo.",
+            "Igual que el número de variables de entrada.",
+            "Solo se usan 0 capas ocultas si la tarea es clasificación y 2 si la tarea es regresión.",
+            "Se parte con 1 capa oculta y se sube a 2 o 3 solo si no aprende lo suficiente."
+          ],
+          "correct": 3,
+          "feedback": "Según las reglas de diseño: 0 capas solo aprende relaciones lineales; 1 capa oculta basta en la mayoría de problemas tabulares; 2 o 3 se usan solo si con 1 hay subajuste."
+        },
+        {
+          "id": "s13-kr-005",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué indica la regla práctica de 'forma de embudo' al elegir las neuronas por capa oculta?",
+          "options": [
+            "Que cada capa oculta tenga igual o menor cantidad de neuronas que la anterior, usando potencias de 2.",
+            "Que cada capa duplique siempre las neuronas de la anterior.",
+            "Que la capa de entrada tenga menos neuronas que la de salida para comprimir todas las variables.",
+            "Que todas las capas ocultas tengan exactamente la misma cantidad impar de neuronas para evitar empates."
+          ],
+          "correct": 0,
+          "feedback": "Por convención se eligen potencias de 2 (8, 16, 32, 64...) en forma de embudo (por ejemplo 64 → 32), reduciendo progresivamente la dimensión hacia la salida. Ante subajuste se añaden neuronas/capas; ante sobreajuste se reducen o regularizan."
+        },
+        {
+          "id": "s13-kr-006",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Cuándo conviene elegir ReLU, Leaky ReLU o Tanh en las capas ocultas de una red?",
+          "options": [
+            "Tanh por defecto en densas; ReLU si hay neuronas muertas.",
+            "Leaky ReLU en la capa de salida; Tanh en clasificación binaria; ReLU únicamente en regresión.",
+            "ReLU en RNN/LSTM por su rango (-1, 1); Tanh por defecto en densas; Leaky ReLU en clasificación multiclase.",
+            "ReLU por defecto en densas; Leaky ReLU si hay neuronas muertas; Tanh en ocultas de RNN/LSTM."
+          ],
+          "correct": 3,
+          "feedback": "En capas ocultas: ReLU es la opción por defecto en redes densas; Leaky ReLU evita el Dying ReLU dejando pasar un pequeño gradiente negativo (α·z); Tanh se usa sobre todo en capas ocultas de RNN/LSTM por centrar salidas en (-1, 1)."
+        },
+        {
+          "id": "s13-kr-007",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué activación y neuronas corresponden en la capa de salida para binaria, multiclase y regresión?",
+          "options": [
+            "Binaria: Softmax; Multiclase: Sigmoid; Regresión: ReLU.",
+            "Binaria: 1 neurona + Sigmoid; Multiclase: K neuronas + Softmax; Regresión: 1 neurona lineal.",
+            "Binaria: 2 neuronas + Sigmoid; Multiclase: K neuronas + Tanh; Regresión: 1 neurona + Sigmoid.",
+            "Binaria: 1 neurona + ReLU; Multiclase: K-1 neuronas + Softmax; Regresión: 1 neurona + Softmax."
+          ],
+          "correct": 1,
+          "feedback": "Clasificación binaria: 1 neurona con Sigmoid; multiclase excluyente de K clases: K neuronas con Softmax (probabilidades que suman 1); regresión numérica: 1 neurona sin activación (None/lineal) para no restringir el rango."
+        },
+        {
+          "id": "s13-kr-008",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En model.compile(), ¿qué hacen los optimizadores y cuál es una regla válida para elegirlos?",
+          "options": [
+            "Miden métricas de validación; se omite para usar Adam.",
+            "Dividen los datos en mini-lotes; RMSProp sirve solo en regresión y SGD solo en multiclase.",
+            "Actualizan pesos con gradientes; Adam es el estándar inicial y si se omite Keras usa RMSProp.",
+            "Regularizan los pesos sumando λ·Σw²; SGD siempre converge más rápido que Adam sin ajustar tasa."
+          ],
+          "correct": 2,
+          "feedback": "El optimizador decide cómo actualizar los pesos a partir de los gradientes. Adam (lr=0.001) adapta la tasa por parámetro y es el punto de partida recomendado; SGD+Momentum ofrece control clásico y si se omite optimizer en compile(), Keras usa 'rmsprop'."
+        },
+        {
+          "id": "s13-kr-009",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué papel cumple la función de pérdida (loss) en Keras y cuál se usa en binaria vs. regresión?",
+          "options": [
+            "Mide el error que minimiza la red: 'binary_crossentropy' en binaria y 'mse' en regresión.",
+            "Solo monitorea en pantalla: 'mse' en binaria y 'accuracy' en regresión.",
+            "Tiene valor por defecto 'binary_crossentropy' aunque no se indique en compile(), y sirve para ambas.",
+            "Calcula el porcentaje de aciertos en el test: 'mse' para clasificación y 'binary_crossentropy' para regresión."
+          ],
+          "correct": 0,
+          "feedback": "La función loss cuantifica el error que el optimizador minimiza durante el backward pass (sin valor por defecto en compile(), debe indicarse). Se usa 'binary_crossentropy' en clasificación binaria y 'mse' en regresión continua."
+        },
+        {
+          "id": "s13-kr-010",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En clasificación multiclase con K clases, ¿cuándo se usa 'sparse_categorical_crossentropy' frente a 'categorical_crossentropy'?",
+          "options": [
+            "Sparse para clases desbalanceadas; categorical para clases balanceadas.",
+            "Sparse cuando la capa de salida usa Sigmoid; categorical cuando la capa de salida usa Softmax.",
+            "Sparse cuando y está en formato one-hot; categorical cuando y contiene enteros consecutivos.",
+            "Sparse cuando y tiene enteros (0, 1, ..., K-1); categorical cuando y está en one-hot."
+          ],
+          "correct": 3,
+          "feedback": "Ambas optimizan la misma entropía cruzada sobre salida Softmax de K neuronas, pero difieren en el formato de la etiqueta y: 'sparse_categorical_crossentropy' recibe enteros (0..K-1) y 'categorical_crossentropy' vectores one-hot."
+        },
+        {
+          "id": "s13-kr-011",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué es una época en model.fit() y qué riesgo implica fijar demasiadas épocas sin vigilar validación?",
+          "options": [
+            "Una pasada por un solo mini-lote; causa subajuste.",
+            "Es una pasada completa por el entrenamiento; demasiadas épocas llevan al sobreajuste.",
+            "Es el tiempo en segundos de cada iteración; por defecto vale 32 en model.fit().",
+            "Es la actualización tras ver un único registro; fijar 150 épocas garantiza menor val_loss final."
+          ],
+          "correct": 1,
+          "feedback": "Una época (epochs=1 por defecto) es una pasada completa por todo el conjunto de entrenamiento. Entrenar demasiadas épocas hace que la red memorice ruido (en el taller, la mejor val_loss llega en la época 8 y hacia la 150 sube de 0.174 a 0.351)."
+        },
+        {
+          "id": "s13-kr-012",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué controla el parámetro batch_size en Keras y cuál es su valor por defecto?",
+          "options": [
+            "El porcentaje reservado para validación en fit(); por defecto 0.2.",
+            "El número total de épocas que ejecuta fit() antes de detenerse; por defecto vale 100.",
+            "Ejemplos procesados antes de actualizar pesos; por defecto equivale a 32.",
+            "La cantidad máxima de neuronas permitidas por cada capa Dense de la red; por defecto vale 64."
+          ],
+          "correct": 2,
+          "feedback": "Un lote (batch) es un subconjunto de ejemplos tras el cual el optimizador actualiza los pesos. Si batch_size=None (por defecto), Keras usa lotes de 32 ejemplos."
+        },
+        {
+          "id": "s13-kr-013",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿De dónde toma Keras los datos de validation_split=0.2 y en qué se diferencia del conjunto test?",
+          "options": [
+            "Toma el último 20% de train sin barajar para ajustar épocas; test evalúa al final.",
+            "Toma un 20% aleatorio de todo el CSV original incluyendo X_test, y reemplaza por completo a evaluate().",
+            "Usa el primer 20% de X_test barajado en cada época.",
+            "Baraja X_train y extrae un 20% estratificado en cada época; test se usa solo para elegir neuronas."
+          ],
+          "correct": 0,
+          "feedback": "validation_split=0.2 (0.0 por defecto) separa el último 20% de X_train sin barajarlo para medir val_loss en cada época y elegir arquitectura/épocas. El conjunto test se guarda intacto aparte para la evaluación final."
+        },
+        {
+          "id": "s13-kr-014",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué contiene el diccionario history.history que devuelve model.fit()?",
+          "options": [
+            "Los pesos W y sesgos b finales en arreglos NumPy.",
+            "Las predicciones binarias (0 o 1) y la matriz de confusión calculadas sobre el conjunto X_test.",
+            "Un registro de los hiperparámetros probados en búsqueda en rejilla junto con su tiempo de ejecución.",
+            "Listas con los valores por época de la pérdida y métricas tanto en entrenamiento como en validación."
+          ],
+          "correct": 3,
+          "feedback": "history.history es un diccionario donde cada clave ('loss', 'val_loss', 'accuracy', 'val_accuracy', etc.) contiene una lista con el valor obtenido al final de cada época, permitiendo graficar las curvas de aprendizaje."
+        },
+        {
+          "id": "s13-kr-015",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Si una red sobreajusta, ¿cómo actúa Dropout para corregirlo y en qué capas se coloca?",
+          "options": [
+            "Suma λ·Σw² en todas las capas, incluida la salida.",
+            "Apaga neuronas al azar al entrenar escalando por 1/(1-p); solo tras capas ocultas.",
+            "Elimina permanentemente el 30% de los pesos menores al terminar fit(), incluso en la capa de salida.",
+            "Reduce automáticamente batch_size a la mitad durante las últimas épocas en todas las capas de la red."
+          ],
+          "correct": 1,
+          "feedback": "Dropout (tasa típica 0.2 a 0.5) apaga cada neurona con probabilidad p por ejemplo y paso de entrenamiento, escalando las activas por 1/(1-p). Solo se aplica tras capas ocultas (nunca en la capa de salida) para evitar que la red dependa de neuronas concretas."
+        },
+        {
+          "id": "s13-kr-016",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Con Dropout(0.3), ¿por qué la 'loss' de entrenamiento resulta más alta y ruidosa que sin Dropout (0.089 vs 0.007)?",
+          "options": [
+            "Porque Keras duplica el valor de binary_crossentropy al usar Dropout.",
+            "Porque en predict() y evaluate() también se mantienen apagadas al azar el 30% de las neuronas activas.",
+            "Porque la pérdida de entrenamiento se mide con neuronas apagadas al azar.",
+            "Porque Dropout añade un término λ·Σw² a la pérdida de entrenamiento pero no a la de validación."
+          ],
+          "correct": 2,
+          "feedback": "Durante el entrenamiento, Dropout apaga neuronas al azar en cada paso, haciendo la loss más alta y ruidosa (0.089 vs 0.007 en época 150). En validación, evaluate() y predict() todas las neuronas están activas sin cambios."
+        },
+        {
+          "id": "s13-kr-017",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En regularización L2 (loss + λ·Σw²), ¿qué efecto tienen los distintos valores de λ según la tabla del curso?",
+          "options": [
+            "0.1 fuerte (riesgo subajuste); 0.01 defecto; 0.001 suave; 0.0001 casi nulo.",
+            "0.0001 es fuerte (riesgo de subajuste); 0.001 por defecto; 0.01 casi no regulariza; 0.1 es óptimo siempre.",
+            "0.1 apaga el 10% de neuronas; 0.01 es suave.",
+            "Todos producen exactamente la misma curva porque el optimizador Adam reescala λ automáticamente."
+          ],
+          "correct": 0,
+          "feedback": "En regularizers.l2(λ): λ=0.1 penaliza muy fuerte (riesgo de subajuste), 0.01 es el valor por defecto de l2(), 0.001 da penalización suave (buen inicio) y 0.0001 casi no regulariza. Se aplica con kernel_regularizer (solo pesos W, no sesgos)."
+        },
+        {
+          "id": "s13-kr-018",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Según la comparación real (pág. 26): Sin reg. (ép. 8, val 0.174→0.351, test_ce 0.278, acc 0.945), Dropout(0.3) (ép. 12, val 0.168→0.207, test_ce 0.156, acc 0.942), L2(0.001) (ép. 8, val 0.173→0.253, test_ce 0.207, acc 0.945). ¿Qué modelo se elige y por qué?",
+          "options": [
+            "Sin regularizar, por lograr el test accuracy más alto (0.945).",
+            "L2(0.001), porque empata en test accuracy (0.945) y obtiene menor pérdida en época 150 que Dropout.",
+            "Cualquiera de los tres indistintamente, porque en época 150 ninguno muestra señales claras de sobreajuste.",
+            "Dropout(0.3), por su menor val_loss mínima (0.168) y mayor estabilidad al entrenar de más."
+          ],
+          "correct": 3,
+          "feedback": "Se elige Dropout(0.3) guiándose por validación: alcanza la menor val_loss mínima (0.168) y es el más estable si se entrena de más (sube solo a 0.207 frente a 0.253 de L2 y 0.351 sin regularizar); además en test confirma menor cross-entropy (0.156)."
+        },
+        {
+          "id": "s13-kr-019",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Por qué en el taller no basta mirar solo el accuracy o el loss final y se debe revisar la gráfica de pérdida vs. época?",
+          "options": [
+            "Porque Keras no calcula accuracy con validation_split.",
+            "Porque el accuracy oculta sobreajuste o desbalance, y solo la curva revela dónde diverge val_loss.",
+            "Porque el valor final de loss en entrenamiento siempre coincide exactamente con el error en test.",
+            "Porque sin generar la gráfica no es posible ejecutar evaluate() ni predict() sobre el conjunto de prueba."
+          ],
+          "correct": 1,
+          "feedback": "En crédito los tres modelos tienen accuracy ~0.942–0.945 pese a gran diferencia en sobreajuste (val_loss 0.351 vs 0.207), y en fraude un 95% de accuracy oculta bajo recall. Además, la gráfica muestra exactamente cuándo val_loss empieza a subir (sobreajuste) o si ambas quedan altas (subajuste)."
+        },
+        {
+          "id": "s13-kr-020",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Tras evaluar con train/test (80/20) y elegir Dropout con mejor época 12, ¿por qué se entrena un modelo final con el 100% de los datos?",
+          "options": [
+            "Porque el test ya midió el desempeño y usar todos los datos con época fija mejora el modelo.",
+            "Para volver a vigilar val_loss sobre todo el dataset y buscar si aparece una mejor época mayor que 12.",
+            "Porque model.save() lanza un error si detecta que el modelo se entrenó solo con el 80% de las filas.",
+            "Para evitar escalar antes de exportar a producción."
+          ],
+          "correct": 0,
+          "feedback": "El 80/20 ya cumplió su rol de elegir arquitectura, regularización, mejor época (12) y medir desempeño no visto. El modelo final se entrena con el 100% de los datos (con un escalador ajustado al 100%) fijando epochs=12, pues ya no queda conjunto de validación."
+        },
+        {
+          "id": "s13-kr-021",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A3 se ejecuta:\n```python\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nscaler = StandardScaler()\nX_train_s = scaler.fit_transform(X_train)\nX_test_s = scaler.transform(X_test)\n```\n¿Qué evita hacer fit_transform en X_train y transform en X_test junto con stratify=y?",
+          "options": [
+            "Evita sobreajuste de Dropout y codifica en one-hot.",
+            "Permite que StandardScaler use también la media y desviación de X_test para estabilizar los gradientes.",
+            "Evita fuga de datos (data leakage) al escalar y conserva la misma proporción de clases.",
+            "Hace que train_test_split seleccione el último 20% sin barajar igual que validation_split en fit()."
+          ],
+          "correct": 2,
+          "feedback": "fit_transform solo en X_train evita que el escalador vea media/desviación de test (sin data leakage), imprescindible porque variables en miles (ingresos) dominarían gradientes frente a escalas 0–5 (historial). stratify=y conserva el 35% de aprobados (o 8% de fraudes) en train y test."
+        },
+        {
+          "id": "s13-kr-022",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque B3 se define:\n```python\nmodelo_b = keras.Sequential([\n    keras.Input(shape=(8,)),\n    layers.Dense(16, activation='relu'),\n    layers.Dense(1, activation='sigmoid')\n])\n```\n¿Cuántos parámetros totales reporta modelo_b.summary() y qué significa 'None' en Output Shape (None, 16)?",
+          "options": [
+            "128 parámetros; None indica activación lineal.",
+            "144 parámetros; None significa que los sesgos b fueron desactivados con use_bias=False.",
+            "161 parámetros; None indica que los 16 pesos iniciales aún valen cero antes de compilar la red.",
+            "161 parámetros; None representa el número de ejemplos (batch), aún sin definir."
+          ],
+          "correct": 3,
+          "feedback": "Capa oculta: 8×16 + 16 = 144. Capa de salida: 16×1 + 1 = 17. Total = 161 parámetros entrenables. En summary(), None en (None, 16) indica la dimensión del batch (número de ejemplos), variable hasta llamar fit() o predict()."
+        },
+        {
+          "id": "s13-kr-023",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Observa este código del Bloque A4:\n```python\nmodel.compile(\n    optimizer='adam',\n    loss='binary_crossentropy',\n    metrics=['accuracy'])\n```\n¿Qué ocurre si quieres usar Adam con tasa 0.01 o qué pasa si omites el argumento optimizer?",
+          "options": [
+            "Se usa adam_lr=0.01; si se omite usa Adam por defecto.",
+            "Se usa keras.optimizers.Adam(learning_rate=0.01); si se omite, Keras usa 'rmsprop'.",
+            "Se pasa lr=0.01 a compile(); si se omite optimizer, compile() lanza un error obligatorio.",
+            "Se modifica dentro de model.fit(learning_rate=0.01); si se omite optimizer, usa 'sgd' por defecto."
+          ],
+          "correct": 1,
+          "feedback": "'adam' usa learning_rate=0.001 por defecto; para cambiarla se pasa optimizer=keras.optimizers.Adam(learning_rate=0.01). Si se omite optimizer en compile(), el valor por defecto en Keras es 'rmsprop' (no Adam), mientras que loss no tiene valor por defecto."
+        },
+        {
+          "id": "s13-kr-024",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A4, X_train_s tiene 1 600 filas y se ejecuta:\n```python\nhistory = model.fit(\n    X_train_s, y_train,\n    epochs=150,\n    batch_size=32,\n    validation_split=0.2,\n    verbose=0)\n```\n¿Cuántas filas entrenan, cuántas validan y cuántas actualizaciones de pesos ocurren por época?",
+          "options": [
+            "Entrenan 1 280, validan las últimas 320 y hay 40 actualizaciones por época.",
+            "Entrenan 1 600, validan 400 (desde test) y hay 50 actualizaciones por cada época.",
+            "Entrenan 1 280, validan 320 al azar (32 actualizaciones).",
+            "Entrenan 1 280, validan las últimas 320 y los pesos se actualizan una sola vez por época."
+          ],
+          "correct": 0,
+          "feedback": "El 20% de 1600 son las últimas 320 filas para validar (sin barajar); quedan 1280 filas para entrenar. Con batch_size=32 se realizan 1280 / 32 = 40 actualizaciones de pesos en cada época."
+        },
+        {
+          "id": "s13-kr-025",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A5 del taller se escribe:\n```python\nh = hist.history\nmejor = int(np.argmin(h['val_' + clave])) + 1\n```\n¿Por qué se suma + 1 al resultado de np.argmin?",
+          "options": [
+            "Porque np.argmin devuelve la pérdida mínima en lugar del índice.",
+            "Porque Keras descarta siempre la época 1 de history.history al usar validation_split=0.2.",
+            "Porque las listas de Python empiezan en índice 0 y las épocas en 1.",
+            "Porque así se compensa el sesgo de la última capa Sigmoid al evaluar en validación."
+          ],
+          "correct": 2,
+          "feedback": "h['val_loss'] es una lista indexada desde 0 (índice 0 = época 1, índice 7 = época 8). np.argmin devuelve el índice base 0 del menor valor, por eso se suma + 1 para obtener el número de época real."
+        },
+        {
+          "id": "s13-kr-026",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A6 se define:\n```python\nmodel_do = keras.Sequential([\n    keras.Input(shape=(8,)),\n    layers.Dense(64, activation='relu'),\n    layers.Dropout(0.3),\n    layers.Dense(32, activation='relu'),\n    layers.Dropout(0.3),\n    layers.Dense(1, activation='sigmoid'),\n])\n```\n¿Por qué NO se añade layers.Dropout(0.3) después de Dense(1, activation='sigmoid')?",
+          "options": [
+            "Porque Sigmoid ya incluye un Dropout implícito del 30%.",
+            "Porque apagar la única neurona de salida anularía el 30% de las predicciones.",
+            "Porque Keras prohíbe sintácticamente colocar Dropout después de una capa con 1 neurona y da error.",
+            "Porque en el bloque A6 solo la primera capa oculta puede regularizarse cuando hay dos capas densas."
+          ],
+          "correct": 1,
+          "feedback": "Dropout nunca se coloca en la capa de salida: si se apaga la neurona de salida durante el entrenamiento, el modelo emitiría 0 en lugar de la probabilidad predicha en el 30% de los pasos, corrompiendo la pérdida."
+        },
+        {
+          "id": "s13-kr-027",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A7 con L2 se compila así:\n```python\nmodel_l2.compile(optimizer='adam',\n    loss='binary_crossentropy',\n    metrics=['accuracy', 'binary_crossentropy'])\n```\n¿Por qué se incluye 'binary_crossentropy' dentro de metrics si ya está en loss?",
+          "options": [
+            "Para que Keras pueda derivar kernel_regularizer.",
+            "Porque en Keras 3 el parámetro loss='binary_crossentropy' solo se aplica a entrenamiento y no a validación.",
+            "Porque agregar 'binary_crossentropy' en metrics hace que Keras aplique la penalización L2 también a los sesgos b.",
+            "Porque loss suma la penalización λ·Σw², mientras metrics reporta la cross-entropy pura."
+          ],
+          "correct": 3,
+          "feedback": "Con regularizers.l2(), tanto 'loss' como 'val_loss' suman la penalización λ·Σw², impidiendo compararlos directamente con modelos sin L2 o con Dropout. Al añadir 'binary_crossentropy' en metrics, Keras guarda 'val_binary_crossentropy' (sin penalización)."
+        },
+        {
+          "id": "s13-kr-028",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque B6 (detección de fraude, 24 fraudes en test) se ejecuta:\n```python\nproba_b = modelo_b.predict(X_test_bs, verbose=0).ravel()\ny_pred_b = (proba_b >= umbral).astype(int)\n```\nAl bajar umbral de 0.5 a 0.2 en los resultados del taller, ¿qué ocurre y qué devuelve predict()?",
+          "options": [
+            "predict() devuelve clases 0/1 y baja el recall.",
+            "predict() devuelve un diccionario por clase; el umbral solo afecta al accuracy de la clase legítima.",
+            "predict() devuelve probabilidades; al bajar el umbral sube el recall de fraude (14→17) y los FP.",
+            "predict() devuelve la distancia al hiperplano y el cambio de umbral no modifica la matriz de confusión."
+          ],
+          "correct": 2,
+          "feedback": "Keras no tiene predict_proba(): con salida Sigmoid, predict() entrega probabilidades (shape (N, 1), aplanadas con .ravel()). Bajar el umbral de 0.5 a 0.2 sube los fraudes detectados de 14/24 (recall 0.583) a 17/24 (recall 0.708), subiendo los falsos positivos de 5 a 13."
+        },
+        {
+          "id": "s13-kr-029",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque C1 se ejecuta:\n```python\nmodelo_final = keras.models.clone_model(model_do)\nmodelo_final.compile(optimizer='adam', loss='binary_crossentropy')\nmodelo_final.fit(X_s, y, epochs=mejor_ep, batch_size=32, verbose=0)\n```\n¿Qué hace clone_model(model_do) y qué contiene X_s?",
+          "options": [
+            "Copia arquitectura con pesos nuevos sin entrenar; X_s es el 100% de X escalado con scaler_f.",
+            "Copia arquitectura y pesos ya entrenados; X_s es el 80%.",
+            "Duplica el objeto history_do con las 150 épocas; X_s es el conjunto X_test escalado para validar el modelo final.",
+            "Elimina las capas Dropout antes de exportar a producción; X_s contiene X sin ningún escalado previo."
+          ],
+          "correct": 0,
+          "feedback": "keras.models.clone_model(model_do) clona únicamente la arquitectura (incluidas las capas Dropout) inicializando pesos nuevos para no partir contaminado del entrenamiento al 80%, y luego se entrena sobre X_s (100% de X transformado con un escalador nuevo scaler_f) por mejor_ep=12 épocas sin validación."
+        },
+        {
+          "id": "s13-kr-030",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En los Bloques C2 y C3 se exporta y luego se predice un cliente nuevo:\n```python\nmodelo = keras.models.load_model('modelo_credito.keras')\nscaler = joblib.load('scaler_credito.pkl')\nx = scaler.transform(cliente)\np = float(modelo.predict(x, verbose=0)[0, 0])\n```\n¿Por qué se guardan 2 archivos y por qué se accede con [0, 0]?",
+          "options": [
+            "Porque .keras guarda solo pesos; [0, 0] da la pérdida.",
+            "Porque joblib no puede guardar objetos StandardScaler junto con DataFrames; [0, 0] devuelve la clase 0 o 1.",
+            "Porque .keras guarda solo la configuración de compile() sin pesos; [0, 0] transforma la salida a float64.",
+            "Porque la red no va en un Pipeline de sklearn; [0, 0] extrae el escalar de shape (1, 1)."
+          ],
+          "correct": 3,
+          "feedback": "modelo_credito.keras guarda arquitectura, pesos, compile() y optimizador en formato nativo; como la red no está dentro de un Pipeline de scikit-learn, el StandardScaler se guarda aparte con joblib. Para 1 cliente, predict() retorna shape (1, 1), por lo que [0, 0] extrae la probabilidad escalar."
         }
       ]
     },
@@ -16408,6 +16832,450 @@ window.QUIZ_DATA = {
           ],
           "correct": 1,
           "feedback": "La pérdida de un mini-batch individual es una estimación muy ruidosa: por azar, un lote puede contener ejemplos fáciles (pérdida baja) o difíciles (pérdida alta). Para monitorear el progreso real del entrenamiento se calcula la pérdida sobre todos los datos al final de cada época —esta es la pérdida 'real' (o training loss) que refleja cómo le va al modelo en general. Esto es estándar en todos los frameworks de deep learning. El costo de este forward pass es O(n) y suele ser insignificante comparado con el entrenamiento."
+        }
+      ]
+    },
+    {
+      "id": "semana13_introduccion_keras",
+      "titulo": "Semana 13 · Introducción a Keras",
+      "categorias": [
+        {
+          "value": "all",
+          "label": "Todas (Semana 13 · Keras)"
+        },
+        {
+          "value": "semana13keras",
+          "label": "Semana 13 · Introducción a Keras (30)"
+        },
+        {
+          "value": "incorrect",
+          "label": "Solo Preguntas Erradas"
+        },
+        {
+          "value": "bookmarked",
+          "label": "Solo Preguntas Marcadas"
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "s13-kr-001",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué es TensorFlow y qué operaciones realiza bajo Keras?",
+          "options": [
+            "Una interfaz visual de Colab para diseñar capas sin código.",
+            "Una librería gráfica equivalente a Matplotlib para trazar curvas de pérdida.",
+            "Una biblioteca numérica que opera con tensores y calcula gradientes en CPU o GPU.",
+            "Un formato binario usado exclusivamente para guardar escaladores de scikit-learn en disco."
+          ],
+          "correct": 2,
+          "feedback": "TensorFlow (Google, 2015) es el motor numérico bajo Keras: opera con tensores (arreglos multidimensionales) y calcula automáticamente los gradientes ejecutándose en CPU o GPU."
+        },
+        {
+          "id": "s13-kr-002",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué caracteriza a Keras (especialmente desde Keras 3) frente a programar una red en NumPy?",
+          "options": [
+            "Automatiza forward, pérdida y backprop, y corre sobre TensorFlow, JAX o PyTorch.",
+            "Reemplaza las funciones de activación por reglas IF-THEN.",
+            "Elimina la necesidad de escalar variables numéricas antes de entrenar una red neuronal densa en Keras.",
+            "Solo procesa imágenes y texto secuencial, sin permitir datos tabulares provenientes de Pandas o NumPy."
+          ],
+          "correct": 0,
+          "feedback": "Keras (creado por François Chollet en 2015) es una API de alto nivel que automatiza forward, pérdida, backward y optimizador. Desde Keras 3 (2023) puede usar TensorFlow, JAX o PyTorch como motor."
+        },
+        {
+          "id": "s13-kr-003",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Cuál es el orden exacto de los 5 pasos del flujo de trabajo estándar en Keras?",
+          "options": [
+            "Compilar (.compile) → Definir (Sequential) → Predecir (.predict) → Entrenar (.fit) → Evaluar (.evaluate)",
+            "Definir (Sequential) → Compilar (.compile) → Entrenar (.fit) → Evaluar (.evaluate) → Predecir (.predict)",
+            "Definir (Sequential) → Entrenar (.fit) → Compilar (.compile) → Evaluar (.evaluate) → Predecir (.predict)",
+            "Definir → Evaluar → Compilar → Entrenar → Predecir"
+          ],
+          "correct": 1,
+          "feedback": "El flujo en Keras siempre sigue 5 pasos: 1) Definir la arquitectura con Sequential y Dense, 2) Compilar con compile(), 3) Entrenar con fit(), 4) Evaluar con evaluate() y 5) Predecir con predict()."
+        },
+        {
+          "id": "s13-kr-004",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Al diseñar una red para datos tabulares, ¿cómo se decide la cantidad de capas ocultas según las reglas prácticas?",
+          "options": [
+            "Siempre se empieza con 3 capas ocultas grandes y luego se eliminan según el tiempo de cómputo.",
+            "Igual que el número de variables de entrada.",
+            "Solo se usan 0 capas ocultas si la tarea es clasificación y 2 si la tarea es regresión.",
+            "Se parte con 1 capa oculta y se sube a 2 o 3 solo si no aprende lo suficiente."
+          ],
+          "correct": 3,
+          "feedback": "Según las reglas de diseño: 0 capas solo aprende relaciones lineales; 1 capa oculta basta en la mayoría de problemas tabulares; 2 o 3 se usan solo si con 1 hay subajuste."
+        },
+        {
+          "id": "s13-kr-005",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué indica la regla práctica de 'forma de embudo' al elegir las neuronas por capa oculta?",
+          "options": [
+            "Que cada capa oculta tenga igual o menor cantidad de neuronas que la anterior, usando potencias de 2.",
+            "Que cada capa duplique siempre las neuronas de la anterior.",
+            "Que la capa de entrada tenga menos neuronas que la de salida para comprimir todas las variables.",
+            "Que todas las capas ocultas tengan exactamente la misma cantidad impar de neuronas para evitar empates."
+          ],
+          "correct": 0,
+          "feedback": "Por convención se eligen potencias de 2 (8, 16, 32, 64...) en forma de embudo (por ejemplo 64 → 32), reduciendo progresivamente la dimensión hacia la salida. Ante subajuste se añaden neuronas/capas; ante sobreajuste se reducen o regularizan."
+        },
+        {
+          "id": "s13-kr-006",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Cuándo conviene elegir ReLU, Leaky ReLU o Tanh en las capas ocultas de una red?",
+          "options": [
+            "Tanh por defecto en densas; ReLU si hay neuronas muertas.",
+            "Leaky ReLU en la capa de salida; Tanh en clasificación binaria; ReLU únicamente en regresión.",
+            "ReLU en RNN/LSTM por su rango (-1, 1); Tanh por defecto en densas; Leaky ReLU en clasificación multiclase.",
+            "ReLU por defecto en densas; Leaky ReLU si hay neuronas muertas; Tanh en ocultas de RNN/LSTM."
+          ],
+          "correct": 3,
+          "feedback": "En capas ocultas: ReLU es la opción por defecto en redes densas; Leaky ReLU evita el Dying ReLU dejando pasar un pequeño gradiente negativo (α·z); Tanh se usa sobre todo en capas ocultas de RNN/LSTM por centrar salidas en (-1, 1)."
+        },
+        {
+          "id": "s13-kr-007",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué activación y neuronas corresponden en la capa de salida para binaria, multiclase y regresión?",
+          "options": [
+            "Binaria: Softmax; Multiclase: Sigmoid; Regresión: ReLU.",
+            "Binaria: 1 neurona + Sigmoid; Multiclase: K neuronas + Softmax; Regresión: 1 neurona lineal.",
+            "Binaria: 2 neuronas + Sigmoid; Multiclase: K neuronas + Tanh; Regresión: 1 neurona + Sigmoid.",
+            "Binaria: 1 neurona + ReLU; Multiclase: K-1 neuronas + Softmax; Regresión: 1 neurona + Softmax."
+          ],
+          "correct": 1,
+          "feedback": "Clasificación binaria: 1 neurona con Sigmoid; multiclase excluyente de K clases: K neuronas con Softmax (probabilidades que suman 1); regresión numérica: 1 neurona sin activación (None/lineal) para no restringir el rango."
+        },
+        {
+          "id": "s13-kr-008",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En model.compile(), ¿qué hacen los optimizadores y cuál es una regla válida para elegirlos?",
+          "options": [
+            "Miden métricas de validación; se omite para usar Adam.",
+            "Dividen los datos en mini-lotes; RMSProp sirve solo en regresión y SGD solo en multiclase.",
+            "Actualizan pesos con gradientes; Adam es el estándar inicial y si se omite Keras usa RMSProp.",
+            "Regularizan los pesos sumando λ·Σw²; SGD siempre converge más rápido que Adam sin ajustar tasa."
+          ],
+          "correct": 2,
+          "feedback": "El optimizador decide cómo actualizar los pesos a partir de los gradientes. Adam (lr=0.001) adapta la tasa por parámetro y es el punto de partida recomendado; SGD+Momentum ofrece control clásico y si se omite optimizer en compile(), Keras usa 'rmsprop'."
+        },
+        {
+          "id": "s13-kr-009",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué papel cumple la función de pérdida (loss) en Keras y cuál se usa en binaria vs. regresión?",
+          "options": [
+            "Mide el error que minimiza la red: 'binary_crossentropy' en binaria y 'mse' en regresión.",
+            "Solo monitorea en pantalla: 'mse' en binaria y 'accuracy' en regresión.",
+            "Tiene valor por defecto 'binary_crossentropy' aunque no se indique en compile(), y sirve para ambas.",
+            "Calcula el porcentaje de aciertos en el test: 'mse' para clasificación y 'binary_crossentropy' para regresión."
+          ],
+          "correct": 0,
+          "feedback": "La función loss cuantifica el error que el optimizador minimiza durante el backward pass (sin valor por defecto en compile(), debe indicarse). Se usa 'binary_crossentropy' en clasificación binaria y 'mse' en regresión continua."
+        },
+        {
+          "id": "s13-kr-010",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En clasificación multiclase con K clases, ¿cuándo se usa 'sparse_categorical_crossentropy' frente a 'categorical_crossentropy'?",
+          "options": [
+            "Sparse para clases desbalanceadas; categorical para clases balanceadas.",
+            "Sparse cuando la capa de salida usa Sigmoid; categorical cuando la capa de salida usa Softmax.",
+            "Sparse cuando y está en formato one-hot; categorical cuando y contiene enteros consecutivos.",
+            "Sparse cuando y tiene enteros (0, 1, ..., K-1); categorical cuando y está en one-hot."
+          ],
+          "correct": 3,
+          "feedback": "Ambas optimizan la misma entropía cruzada sobre salida Softmax de K neuronas, pero difieren en el formato de la etiqueta y: 'sparse_categorical_crossentropy' recibe enteros (0..K-1) y 'categorical_crossentropy' vectores one-hot."
+        },
+        {
+          "id": "s13-kr-011",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué es una época en model.fit() y qué riesgo implica fijar demasiadas épocas sin vigilar validación?",
+          "options": [
+            "Una pasada por un solo mini-lote; causa subajuste.",
+            "Es una pasada completa por el entrenamiento; demasiadas épocas llevan al sobreajuste.",
+            "Es el tiempo en segundos de cada iteración; por defecto vale 32 en model.fit().",
+            "Es la actualización tras ver un único registro; fijar 150 épocas garantiza menor val_loss final."
+          ],
+          "correct": 1,
+          "feedback": "Una época (epochs=1 por defecto) es una pasada completa por todo el conjunto de entrenamiento. Entrenar demasiadas épocas hace que la red memorice ruido (en el taller, la mejor val_loss llega en la época 8 y hacia la 150 sube de 0.174 a 0.351)."
+        },
+        {
+          "id": "s13-kr-012",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué controla el parámetro batch_size en Keras y cuál es su valor por defecto?",
+          "options": [
+            "El porcentaje reservado para validación en fit(); por defecto 0.2.",
+            "El número total de épocas que ejecuta fit() antes de detenerse; por defecto vale 100.",
+            "Ejemplos procesados antes de actualizar pesos; por defecto equivale a 32.",
+            "La cantidad máxima de neuronas permitidas por cada capa Dense de la red; por defecto vale 64."
+          ],
+          "correct": 2,
+          "feedback": "Un lote (batch) es un subconjunto de ejemplos tras el cual el optimizador actualiza los pesos. Si batch_size=None (por defecto), Keras usa lotes de 32 ejemplos."
+        },
+        {
+          "id": "s13-kr-013",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿De dónde toma Keras los datos de validation_split=0.2 y en qué se diferencia del conjunto test?",
+          "options": [
+            "Toma el último 20% de train sin barajar para ajustar épocas; test evalúa al final.",
+            "Toma un 20% aleatorio de todo el CSV original incluyendo X_test, y reemplaza por completo a evaluate().",
+            "Usa el primer 20% de X_test barajado en cada época.",
+            "Baraja X_train y extrae un 20% estratificado en cada época; test se usa solo para elegir neuronas."
+          ],
+          "correct": 0,
+          "feedback": "validation_split=0.2 (0.0 por defecto) separa el último 20% de X_train sin barajarlo para medir val_loss en cada época y elegir arquitectura/épocas. El conjunto test se guarda intacto aparte para la evaluación final."
+        },
+        {
+          "id": "s13-kr-014",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Qué contiene el diccionario history.history que devuelve model.fit()?",
+          "options": [
+            "Los pesos W y sesgos b finales en arreglos NumPy.",
+            "Las predicciones binarias (0 o 1) y la matriz de confusión calculadas sobre el conjunto X_test.",
+            "Un registro de los hiperparámetros probados en búsqueda en rejilla junto con su tiempo de ejecución.",
+            "Listas con los valores por época de la pérdida y métricas tanto en entrenamiento como en validación."
+          ],
+          "correct": 3,
+          "feedback": "history.history es un diccionario donde cada clave ('loss', 'val_loss', 'accuracy', 'val_accuracy', etc.) contiene una lista con el valor obtenido al final de cada época, permitiendo graficar las curvas de aprendizaje."
+        },
+        {
+          "id": "s13-kr-015",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Si una red sobreajusta, ¿cómo actúa Dropout para corregirlo y en qué capas se coloca?",
+          "options": [
+            "Suma λ·Σw² en todas las capas, incluida la salida.",
+            "Apaga neuronas al azar al entrenar escalando por 1/(1-p); solo tras capas ocultas.",
+            "Elimina permanentemente el 30% de los pesos menores al terminar fit(), incluso en la capa de salida.",
+            "Reduce automáticamente batch_size a la mitad durante las últimas épocas en todas las capas de la red."
+          ],
+          "correct": 1,
+          "feedback": "Dropout (tasa típica 0.2 a 0.5) apaga cada neurona con probabilidad p por ejemplo y paso de entrenamiento, escalando las activas por 1/(1-p). Solo se aplica tras capas ocultas (nunca en la capa de salida) para evitar que la red dependa de neuronas concretas."
+        },
+        {
+          "id": "s13-kr-016",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Con Dropout(0.3), ¿por qué la 'loss' de entrenamiento resulta más alta y ruidosa que sin Dropout (0.089 vs 0.007)?",
+          "options": [
+            "Porque Keras duplica el valor de binary_crossentropy al usar Dropout.",
+            "Porque en predict() y evaluate() también se mantienen apagadas al azar el 30% de las neuronas activas.",
+            "Porque la pérdida de entrenamiento se mide con neuronas apagadas al azar.",
+            "Porque Dropout añade un término λ·Σw² a la pérdida de entrenamiento pero no a la de validación."
+          ],
+          "correct": 2,
+          "feedback": "Durante el entrenamiento, Dropout apaga neuronas al azar en cada paso, haciendo la loss más alta y ruidosa (0.089 vs 0.007 en época 150). En validación, evaluate() y predict() todas las neuronas están activas sin cambios."
+        },
+        {
+          "id": "s13-kr-017",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En regularización L2 (loss + λ·Σw²), ¿qué efecto tienen los distintos valores de λ según la tabla del curso?",
+          "options": [
+            "0.1 fuerte (riesgo subajuste); 0.01 defecto; 0.001 suave; 0.0001 casi nulo.",
+            "0.0001 es fuerte (riesgo de subajuste); 0.001 por defecto; 0.01 casi no regulariza; 0.1 es óptimo siempre.",
+            "0.1 apaga el 10% de neuronas; 0.01 es suave.",
+            "Todos producen exactamente la misma curva porque el optimizador Adam reescala λ automáticamente."
+          ],
+          "correct": 0,
+          "feedback": "En regularizers.l2(λ): λ=0.1 penaliza muy fuerte (riesgo de subajuste), 0.01 es el valor por defecto de l2(), 0.001 da penalización suave (buen inicio) y 0.0001 casi no regulariza. Se aplica con kernel_regularizer (solo pesos W, no sesgos)."
+        },
+        {
+          "id": "s13-kr-018",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Según la comparación real (pág. 26): Sin reg. (ép. 8, val 0.174→0.351, test_ce 0.278, acc 0.945), Dropout(0.3) (ép. 12, val 0.168→0.207, test_ce 0.156, acc 0.942), L2(0.001) (ép. 8, val 0.173→0.253, test_ce 0.207, acc 0.945). ¿Qué modelo se elige y por qué?",
+          "options": [
+            "Sin regularizar, por lograr el test accuracy más alto (0.945).",
+            "L2(0.001), porque empata en test accuracy (0.945) y obtiene menor pérdida en época 150 que Dropout.",
+            "Cualquiera de los tres indistintamente, porque en época 150 ninguno muestra señales claras de sobreajuste.",
+            "Dropout(0.3), por su menor val_loss mínima (0.168) y mayor estabilidad al entrenar de más."
+          ],
+          "correct": 3,
+          "feedback": "Se elige Dropout(0.3) guiándose por validación: alcanza la menor val_loss mínima (0.168) y es el más estable si se entrena de más (sube solo a 0.207 frente a 0.253 de L2 y 0.351 sin regularizar); además en test confirma menor cross-entropy (0.156)."
+        },
+        {
+          "id": "s13-kr-019",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "¿Por qué en el taller no basta mirar solo el accuracy o el loss final y se debe revisar la gráfica de pérdida vs. época?",
+          "options": [
+            "Porque Keras no calcula accuracy con validation_split.",
+            "Porque el accuracy oculta sobreajuste o desbalance, y solo la curva revela dónde diverge val_loss.",
+            "Porque el valor final de loss en entrenamiento siempre coincide exactamente con el error en test.",
+            "Porque sin generar la gráfica no es posible ejecutar evaluate() ni predict() sobre el conjunto de prueba."
+          ],
+          "correct": 1,
+          "feedback": "En crédito los tres modelos tienen accuracy ~0.942–0.945 pese a gran diferencia en sobreajuste (val_loss 0.351 vs 0.207), y en fraude un 95% de accuracy oculta bajo recall. Además, la gráfica muestra exactamente cuándo val_loss empieza a subir (sobreajuste) o si ambas quedan altas (subajuste)."
+        },
+        {
+          "id": "s13-kr-020",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Tras evaluar con train/test (80/20) y elegir Dropout con mejor época 12, ¿por qué se entrena un modelo final con el 100% de los datos?",
+          "options": [
+            "Porque el test ya midió el desempeño y usar todos los datos con época fija mejora el modelo.",
+            "Para volver a vigilar val_loss sobre todo el dataset y buscar si aparece una mejor época mayor que 12.",
+            "Porque model.save() lanza un error si detecta que el modelo se entrenó solo con el 80% de las filas.",
+            "Para evitar escalar antes de exportar a producción."
+          ],
+          "correct": 0,
+          "feedback": "El 80/20 ya cumplió su rol de elegir arquitectura, regularización, mejor época (12) y medir desempeño no visto. El modelo final se entrena con el 100% de los datos (con un escalador ajustado al 100%) fijando epochs=12, pues ya no queda conjunto de validación."
+        },
+        {
+          "id": "s13-kr-021",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A3 se ejecuta:\n```python\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nscaler = StandardScaler()\nX_train_s = scaler.fit_transform(X_train)\nX_test_s = scaler.transform(X_test)\n```\n¿Qué evita hacer fit_transform en X_train y transform en X_test junto con stratify=y?",
+          "options": [
+            "Evita sobreajuste de Dropout y codifica en one-hot.",
+            "Permite que StandardScaler use también la media y desviación de X_test para estabilizar los gradientes.",
+            "Evita fuga de datos (data leakage) al escalar y conserva la misma proporción de clases.",
+            "Hace que train_test_split seleccione el último 20% sin barajar igual que validation_split en fit()."
+          ],
+          "correct": 2,
+          "feedback": "fit_transform solo en X_train evita que el escalador vea media/desviación de test (sin data leakage), imprescindible porque variables en miles (ingresos) dominarían gradientes frente a escalas 0–5 (historial). stratify=y conserva el 35% de aprobados (o 8% de fraudes) en train y test."
+        },
+        {
+          "id": "s13-kr-022",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque B3 se define:\n```python\nmodelo_b = keras.Sequential([\n    keras.Input(shape=(8,)),\n    layers.Dense(16, activation='relu'),\n    layers.Dense(1, activation='sigmoid')\n])\n```\n¿Cuántos parámetros totales reporta modelo_b.summary() y qué significa 'None' en Output Shape (None, 16)?",
+          "options": [
+            "128 parámetros; None indica activación lineal.",
+            "144 parámetros; None significa que los sesgos b fueron desactivados con use_bias=False.",
+            "161 parámetros; None indica que los 16 pesos iniciales aún valen cero antes de compilar la red.",
+            "161 parámetros; None representa el número de ejemplos (batch), aún sin definir."
+          ],
+          "correct": 3,
+          "feedback": "Capa oculta: 8×16 + 16 = 144. Capa de salida: 16×1 + 1 = 17. Total = 161 parámetros entrenables. En summary(), None en (None, 16) indica la dimensión del batch (número de ejemplos), variable hasta llamar fit() o predict()."
+        },
+        {
+          "id": "s13-kr-023",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "Observa este código del Bloque A4:\n```python\nmodel.compile(\n    optimizer='adam',\n    loss='binary_crossentropy',\n    metrics=['accuracy'])\n```\n¿Qué ocurre si quieres usar Adam con tasa 0.01 o qué pasa si omites el argumento optimizer?",
+          "options": [
+            "Se usa adam_lr=0.01; si se omite usa Adam por defecto.",
+            "Se usa keras.optimizers.Adam(learning_rate=0.01); si se omite, Keras usa 'rmsprop'.",
+            "Se pasa lr=0.01 a compile(); si se omite optimizer, compile() lanza un error obligatorio.",
+            "Se modifica dentro de model.fit(learning_rate=0.01); si se omite optimizer, usa 'sgd' por defecto."
+          ],
+          "correct": 1,
+          "feedback": "'adam' usa learning_rate=0.001 por defecto; para cambiarla se pasa optimizer=keras.optimizers.Adam(learning_rate=0.01). Si se omite optimizer en compile(), el valor por defecto en Keras es 'rmsprop' (no Adam), mientras que loss no tiene valor por defecto."
+        },
+        {
+          "id": "s13-kr-024",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A4, X_train_s tiene 1 600 filas y se ejecuta:\n```python\nhistory = model.fit(\n    X_train_s, y_train,\n    epochs=150,\n    batch_size=32,\n    validation_split=0.2,\n    verbose=0)\n```\n¿Cuántas filas entrenan, cuántas validan y cuántas actualizaciones de pesos ocurren por época?",
+          "options": [
+            "Entrenan 1 280, validan las últimas 320 y hay 40 actualizaciones por época.",
+            "Entrenan 1 600, validan 400 (desde test) y hay 50 actualizaciones por cada época.",
+            "Entrenan 1 280, validan 320 al azar (32 actualizaciones).",
+            "Entrenan 1 280, validan las últimas 320 y los pesos se actualizan una sola vez por época."
+          ],
+          "correct": 0,
+          "feedback": "El 20% de 1600 son las últimas 320 filas para validar (sin barajar); quedan 1280 filas para entrenar. Con batch_size=32 se realizan 1280 / 32 = 40 actualizaciones de pesos en cada época."
+        },
+        {
+          "id": "s13-kr-025",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A5 del taller se escribe:\n```python\nh = hist.history\nmejor = int(np.argmin(h['val_' + clave])) + 1\n```\n¿Por qué se suma + 1 al resultado de np.argmin?",
+          "options": [
+            "Porque np.argmin devuelve la pérdida mínima en lugar del índice.",
+            "Porque Keras descarta siempre la época 1 de history.history al usar validation_split=0.2.",
+            "Porque las listas de Python empiezan en índice 0 y las épocas en 1.",
+            "Porque así se compensa el sesgo de la última capa Sigmoid al evaluar en validación."
+          ],
+          "correct": 2,
+          "feedback": "h['val_loss'] es una lista indexada desde 0 (índice 0 = época 1, índice 7 = época 8). np.argmin devuelve el índice base 0 del menor valor, por eso se suma + 1 para obtener el número de época real."
+        },
+        {
+          "id": "s13-kr-026",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A6 se define:\n```python\nmodel_do = keras.Sequential([\n    keras.Input(shape=(8,)),\n    layers.Dense(64, activation='relu'),\n    layers.Dropout(0.3),\n    layers.Dense(32, activation='relu'),\n    layers.Dropout(0.3),\n    layers.Dense(1, activation='sigmoid'),\n])\n```\n¿Por qué NO se añade layers.Dropout(0.3) después de Dense(1, activation='sigmoid')?",
+          "options": [
+            "Porque Sigmoid ya incluye un Dropout implícito del 30%.",
+            "Porque apagar la única neurona de salida anularía el 30% de las predicciones.",
+            "Porque Keras prohíbe sintácticamente colocar Dropout después de una capa con 1 neurona y da error.",
+            "Porque en el bloque A6 solo la primera capa oculta puede regularizarse cuando hay dos capas densas."
+          ],
+          "correct": 1,
+          "feedback": "Dropout nunca se coloca en la capa de salida: si se apaga la neurona de salida durante el entrenamiento, el modelo emitiría 0 en lugar de la probabilidad predicha en el 30% de los pasos, corrompiendo la pérdida."
+        },
+        {
+          "id": "s13-kr-027",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque A7 con L2 se compila así:\n```python\nmodel_l2.compile(optimizer='adam',\n    loss='binary_crossentropy',\n    metrics=['accuracy', 'binary_crossentropy'])\n```\n¿Por qué se incluye 'binary_crossentropy' dentro de metrics si ya está en loss?",
+          "options": [
+            "Para que Keras pueda derivar kernel_regularizer.",
+            "Porque en Keras 3 el parámetro loss='binary_crossentropy' solo se aplica a entrenamiento y no a validación.",
+            "Porque agregar 'binary_crossentropy' en metrics hace que Keras aplique la penalización L2 también a los sesgos b.",
+            "Porque loss suma la penalización λ·Σw², mientras metrics reporta la cross-entropy pura."
+          ],
+          "correct": 3,
+          "feedback": "Con regularizers.l2(), tanto 'loss' como 'val_loss' suman la penalización λ·Σw², impidiendo compararlos directamente con modelos sin L2 o con Dropout. Al añadir 'binary_crossentropy' en metrics, Keras guarda 'val_binary_crossentropy' (sin penalización)."
+        },
+        {
+          "id": "s13-kr-028",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque B6 (detección de fraude, 24 fraudes en test) se ejecuta:\n```python\nproba_b = modelo_b.predict(X_test_bs, verbose=0).ravel()\ny_pred_b = (proba_b >= umbral).astype(int)\n```\nAl bajar umbral de 0.5 a 0.2 en los resultados del taller, ¿qué ocurre y qué devuelve predict()?",
+          "options": [
+            "predict() devuelve clases 0/1 y baja el recall.",
+            "predict() devuelve un diccionario por clase; el umbral solo afecta al accuracy de la clase legítima.",
+            "predict() devuelve probabilidades; al bajar el umbral sube el recall de fraude (14→17) y los FP.",
+            "predict() devuelve la distancia al hiperplano y el cambio de umbral no modifica la matriz de confusión."
+          ],
+          "correct": 2,
+          "feedback": "Keras no tiene predict_proba(): con salida Sigmoid, predict() entrega probabilidades (shape (N, 1), aplanadas con .ravel()). Bajar el umbral de 0.5 a 0.2 sube los fraudes detectados de 14/24 (recall 0.583) a 17/24 (recall 0.708), subiendo los falsos positivos de 5 a 13."
+        },
+        {
+          "id": "s13-kr-029",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En el Bloque C1 se ejecuta:\n```python\nmodelo_final = keras.models.clone_model(model_do)\nmodelo_final.compile(optimizer='adam', loss='binary_crossentropy')\nmodelo_final.fit(X_s, y, epochs=mejor_ep, batch_size=32, verbose=0)\n```\n¿Qué hace clone_model(model_do) y qué contiene X_s?",
+          "options": [
+            "Copia arquitectura con pesos nuevos sin entrenar; X_s es el 100% de X escalado con scaler_f.",
+            "Copia arquitectura y pesos ya entrenados; X_s es el 80%.",
+            "Duplica el objeto history_do con las 150 épocas; X_s es el conjunto X_test escalado para validar el modelo final.",
+            "Elimina las capas Dropout antes de exportar a producción; X_s contiene X sin ningún escalado previo."
+          ],
+          "correct": 0,
+          "feedback": "keras.models.clone_model(model_do) clona únicamente la arquitectura (incluidas las capas Dropout) inicializando pesos nuevos para no partir contaminado del entrenamiento al 80%, y luego se entrena sobre X_s (100% de X transformado con un escalador nuevo scaler_f) por mejor_ep=12 épocas sin validación."
+        },
+        {
+          "id": "s13-kr-030",
+          "category": "semana13keras",
+          "categoryName": "Semana 13 · Introducción a Keras",
+          "text": "En los Bloques C2 y C3 se exporta y luego se predice un cliente nuevo:\n```python\nmodelo = keras.models.load_model('modelo_credito.keras')\nscaler = joblib.load('scaler_credito.pkl')\nx = scaler.transform(cliente)\np = float(modelo.predict(x, verbose=0)[0, 0])\n```\n¿Por qué se guardan 2 archivos y por qué se accede con [0, 0]?",
+          "options": [
+            "Porque .keras guarda solo pesos; [0, 0] da la pérdida.",
+            "Porque joblib no puede guardar objetos StandardScaler junto con DataFrames; [0, 0] devuelve la clase 0 o 1.",
+            "Porque .keras guarda solo la configuración de compile() sin pesos; [0, 0] transforma la salida a float64.",
+            "Porque la red no va en un Pipeline de sklearn; [0, 0] extrae el escalar de shape (1, 1)."
+          ],
+          "correct": 3,
+          "feedback": "modelo_credito.keras guarda arquitectura, pesos, compile() y optimizador en formato nativo; como la red no está dentro de un Pipeline de scikit-learn, el StandardScaler se guarda aparte con joblib. Para 1 cliente, predict() retorna shape (1, 1), por lo que [0, 0] extrae la probabilidad escalar."
         }
       ]
     }
