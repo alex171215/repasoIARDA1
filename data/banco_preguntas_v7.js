@@ -5275,7 +5275,7 @@ window.QUIZ_DATA = {
         },
         {
           "value": "semana14nlp",
-          "label": "Semana 14 · NLP y Preprocesamiento (30)"
+          "label": "Semana 14 · NLP y Preprocesamiento (50)"
         },
         {
           "value": "incorrect",
@@ -11880,6 +11880,286 @@ window.QUIZ_DATA = {
           ],
           "correct": 1,
           "feedback": "modelo_sentimiento.pkl guarda el vectorizador (vocabulario de 187 stems e idf) y la regresión logística, pero NO guarda preprocesar() ni marcar_negaciones(). Si se pasa texto crudo ('hornado', 'rico'), no coincide con 'horn' ni 'no_ric', dando P(positiva)=0.48 sin información."
+        },
+        {
+          "id": "s14-nl-031",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué es un n-grama en NLP y cuántos bigramas (n=2) se obtienen de una cadena preprocesada con 5 tokens?",
+          "options": [
+            "Es el conjunto de 5 raíces sin duplicados del texto; siempre genera exactamente 5 bigramas.",
+            "Secuencia de n tokens consecutivos tratados como unidad; 5 tokens dan 4 bigramas.",
+            "Es cualquier par de palabras tomadas sin importar su distancia en la oración; salen 10 bigramas.",
+            "Es la lista de stopwords que rodean a un verbo; de 5 tokens salen 2 bigramas."
+          ],
+          "correct": 1,
+          "feedback": "Un n-grama es una secuencia contigua de n tokens consecutivos que forma un solo término del vocabulario. Un texto de k tokens produce k − n + 1 n-gramas de tamaño n: con k=5 y n=2 se obtienen 5 − 2 + 1 = 4 bigramas."
+        },
+        {
+          "id": "s14-nl-032",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el corpus de transporte, la palabra 'no' aparece en el 87% de comentarios negativos y en el 63% de positivos. ¿Por qué conservar 'no' suelto con unigramas no basta?",
+          "options": [
+            "Porque 'no' recibe peso negativo (-4.16) y castiga comentarios positivos como 'no hubo problemas'.",
+            "Porque CountVectorizer elimina todas las palabras de dos letras aunque se quiten de stopwords.",
+            "Porque el stemmer convierte 'no' y 'noche' en la misma raíz 'n' generando colisiones en el vector.",
+            "Porque en unigramas 'no' solo aparece en comentarios negativos y nunca en los positivos del entrenamiento."
+          ],
+          "correct": 0,
+          "feedback": "Al aparecer en el 87% de negativos frente al 63% de positivos, la regresión logística asigna a 'no' un coeficiente muy negativo (-4.16). Así, en positivos como 'No hubo problemas...' (P=0.32 en unigramas), 'no' suelto arrastra la predicción hacia negativo."
+        },
+        {
+          "id": "s14-nl-033",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿En qué se diferencia el manejo de negaciones del taller de refuerzo (n-gramas) frente al pipeline anterior de 'no_'?",
+          "options": [
+            "El taller de n-gramas conserva todas las stopwords estándar sin modificarlas y usa spaCy para lematizar.",
+            "El taller anterior creaba un token 'no_amabl' manual; el de n-gramas borra 'no' antes de vectorizar.",
+            "Antes se unía 'no_' al siguiente token; ahora se deja 'no' suelto y ngram_range forma 'no amabl'.",
+            "Ambos métodos eliminan las partículas 'no', 'ni' y 'nada' durante el paso 3 antes del stemming."
+          ],
+          "correct": 2,
+          "feedback": "En el taller anterior se programó marcar_negaciones() para unir 'no_' con la siguiente palabra con contenido. En el taller de n-gramas simplemente se excluye NEGACIONES de stopwords (stops_sin_neg) y TfidfVectorizer(ngram_range=(2, 2)) crea el bigrama 'no amabl'."
+        },
+        {
+          "id": "s14-nl-034",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué información lingüística recuperan los bigramas frente a una bolsa de unigramas, según los casos 'lleg tard' (-1.10) vs 'tard lleg' (+0.52)?",
+          "options": [
+            "Permiten traducir frases de inglés a español sin diccionario.",
+            "Sustituyen automáticamente los sinónimos mediante redes neuronales recurrentes dentro de TfidfVectorizer.",
+            "Eliminan todas las palabras negativas del vocabulario para que el intercepto valga cero.",
+            "Conservan el orden local y distinguen con qué palabra vecina aparece un término o negación."
+          ],
+          "correct": 3,
+          "feedback": "En unigramas, 'llegó tarde' y 'en la tarde llegué rápido' comparten idénticos tokens ('lleg', 'tard'). Los bigramas conservan el orden contiguo creando columnas separadas ('lleg tard' negativo -1.10 vs 'tard lleg' positivo +0.52; 'conductor amabl' +1.69 vs 'no amabl' -0.57)."
+        },
+        {
+          "id": "s14-nl-035",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En scikit-learn, ¿qué incluye en el vocabulario el parámetro ngram_range=(2, 2) en comparación con ngram_range=(1, 2)?",
+          "options": [
+            "(2, 2) incluye solo bigramas, mientras que (1, 2) incluye unigramas y bigramas.",
+            "(2, 2) incluye dos copias de cada unigrama y (1, 2) incluye unigramas, bigramas y trigramas.",
+            "(2, 2) ignora términos largos y (1, 2) exige mínimo 2 docs.",
+            "(2, 2) limita el vocabulario a 2 columnas por reseña y (1, 2) solo toma la primera y la segunda palabra."
+          ],
+          "correct": 0,
+          "feedback": "ngram_range=(min_n, max_n) incluye todos los n-gramas de tamaño entre min_n y max_n inclusive. Así, (1, 1) son solo unigramas (por defecto), (1, 2) une unigramas + bigramas y (2, 2) usa exclusivamente bigramas."
+        },
+        {
+          "id": "s14-nl-036",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué en el comentario «el bus llegó muy tarde» conviene quitar las stopwords ANTES de formar los bigramas?",
+          "options": [
+            "Porque CountVectorizer da error con adverbios en un bigrama.",
+            "Porque quitar 'muy' primero evita crear pares espurios ('lleg muy', 'muy tard') y forma 'lleg tard'.",
+            "Porque las stopwords solo pueden eliminarse después de calcular los coeficientes de Regresión Logística.",
+            "Porque conservar 'muy' duplica el tamaño de las matrices densas sin aumentar el número de columnas."
+          ],
+          "correct": 1,
+          "feedback": "Si no se filtran stopwords antes de construir n-gramas, palabras vacías frecuentes ('muy', 'el', 'fue') se intercalan rompiendo patrones útiles: en vez de 'lleg tard', se generarían 'lleg muy' y 'muy tard', dispersando el vocabulario."
+        },
+        {
+          "id": "s14-nl-037",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Al pasar de ngram_range=(1, 2) a (1, 3), el vocabulario sube de 634 a 1 757 términos (con 480 filas de train), pero el F1 CV baja de 0.931 a 0.929. ¿Por qué?",
+          "options": [
+            "Porque LogisticRegression no puede converger cuando el número de columnas supera las 1 000 características.",
+            "Porque ngram_range=(1, 3) descarta los unigramas y bigramas útiles dejando únicamente los trigramas.",
+            "Porque casi todos los trigramas salen en 1 o 2 textos, causando alta dispersión y sobreajuste.",
+            "Porque TfidfVectorizer asigna idf=0 a cualquier término compuesto por tres palabras consecutivas."
+          ],
+          "correct": 2,
+          "feedback": "Agregar 1 123 trigramas genera muchas más columnas (1 757) que documentos (480). Casi todos aparecen apenas 1–2 veces, produciendo alta dimensionalidad y dispersión (sparsity): aportan ruido estadístico sin generalizar mejor."
+        },
+        {
+          "id": "s14-nl-038",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué se comparan los rangos (1, 1), (1, 2), (1, 3) y (2, 2) con cross_val_score() sobre X_train en lugar de evaluarlos todos directamente sobre X_test?",
+          "options": [
+            "Porque cross_val_score() entrena más rápido que fit() al usar un solo fold por cada configuración.",
+            "Porque TfidfVectorizer no implementa el método transform() cuando ngram_range es distinto de (1, 1).",
+            "Porque usar el 20% de X_test impide calcular F1 macro.",
+            "Para no elegir hiperparámetros usando X_test y evitar fuga de datos al vectorizar por fold."
+          ],
+          "correct": 3,
+          "feedback": "Si se elige ngram_range mirando X_test, se filtra información de prueba al diseño (sobreajuste al test). Con cross_val_score(..., cv=5) sobre X_train dentro de un Pipeline, cada fold ajusta el vocabulario solo con sus 4 particiones de entrenamiento."
+        },
+        {
+          "id": "s14-nl-039",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el modelo final de bigramas, si el comentario nuevo «el bus no fue lento» solo produce bigramas desconocidos ('bus no', 'no lent' → NaN), ¿cómo predice P(positivo)?",
+          "options": [
+            "El vector queda en ceros y predice solo con el intercepto (~0.55).",
+            "La función predict_proba() lanza un KeyError al no hallar esas columnas en el vocabulario.",
+            "Calcula el promedio de todos los coeficientes negativos del modelo y devuelve siempre P = 0.00.",
+            "Asigna peso idf = 1.0 a cada bigrama nuevo para estimar su probabilidad mediante una regresión lineal."
+          ],
+          "correct": 0,
+          "feedback": "Cuando ningún bigrama del texto coincide con el vocabulario entrenado, su vector TF-IDF queda todo en ceros. Al evaluar la sigmoide sobre w·x + b = 0 + b, la probabilidad depende únicamente del sesgo/intercepto (b ≈ +0.20 → σ(0.20) ≈ 0.55)."
+        },
+        {
+          "id": "s14-nl-040",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué el modelo de bigramas (2, 2) falla en «el conductor no fue nada amable» dando P(positivo) = 0.60?",
+          "options": [
+            "Porque 'fue' no es stopword y forma el bigrama 'no fue', ocultando a 'amabl' del vocabulario.",
+            "Porque la ventana de 2 tokens forma 'no nad' (+0.76, visto en 'nada lento') y 'nad amabl' es OOV.",
+            "Porque el stemmer borra 'nada' de lista_stopwords.",
+            "Porque en bigramas la regresión logística ignora las palabras negativas cuando hay un adjetivo al final."
+          ],
+          "correct": 1,
+          "feedback": "Un bigrama solo mira 2 tokens contiguos: tras quitar 'fue', quedan 'conductor no nad amabl'. Se forman 'conductor no' (-0.60), 'no nad' (+0.76, aprendido en 'no fue nada lento') y 'nad amabl' (NaN/OOV), rompiendo el vínculo 'no' → 'amabl'."
+        },
+        {
+          "id": "s14-nl-041",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A2 del cuaderno se ejecuta:\n```python\ntiene_no = df['comentario'].str.contains(r'\\bno\\b', case=False)\nprint(tiene_no.groupby(df['sentimiento']).mean().round(2))\n```\n¿Para qué se colocan los delimitadores `\\b` en `r'\\bno\\b'` y qué muestra la salida `0 -> 0.87`, `1 -> 0.63`?",
+          "options": [
+            "Elimina la palabra 'no' de la columna y muestra el accuracy obtenido antes de vectorizar.",
+            "Cuenta apariciones de 'no' y divide entre 600.",
+            "Marca bordes de palabra (evita 'noche') e indica la proporción con 'no' en cada clase.",
+            "Convierte a minúsculas solo las negaciones y verifica si las clases 0 y 1 están desbalanceadas."
+          ],
+          "correct": 2,
+          "feedback": "\\b marca límite de palabra para detectar únicamente la palabra aislada 'no' sin contar subcadenas dentro de 'noche' o 'bueno'; case=False ignora mayúsculas. groupby().mean() muestra que el 87% de negativos y 63% de positivos contienen 'no'."
+        },
+        {
+          "id": "s14-nl-042",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Observa el Bloque A3:\n```python\nNEGACIONES = {'no', 'ni', 'nada', 'nunca', 'jamas', 'tampoco'}\nstops_sin_neg = lista_stopwords - NEGACIONES\ndef preprocesar(texto):\n    texto = normalizar(texto)\n    tokens = pd.Series(word_tokenize(texto, language='spanish'))\n    tokens = tokens[~tokens.isin(stops_sin_neg)]\n    stems = tokens.map(stemmer.stem)\n    return ' '.join(stems)\n```\n¿Qué hace `~` en `tokens[~tokens.isin(stops_sin_neg)]` y qué devuelve para `'¡El conductor NO fue amable y el Metro llegó tarde!'`?",
+          "options": [
+            "Conserva solo las stopwords; devuelve 'el fue y el'.",
+            "Aplica stemming a cada palabra; devuelve 'conductor no_amabl metr lleg tard'.",
+            "Elimina únicamente los signos repetidos; devuelve 'el conductor no fue amable metro llego tarde'.",
+            "Invierte la máscara booleana (deja no-stopwords); devuelve 'conductor no amabl metr lleg tard'."
+          ],
+          "correct": 3,
+          "feedback": "tokens.isin(stops_sin_neg) es True para stopwords; ~ invierte el booleano para conservar el resto (manteniendo 'no' porque se restó NEGACIONES). Luego stemiza cada token y devuelve 'conductor no amabl metr lleg tard'."
+        },
+        {
+          "id": "s14-nl-043",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A4 se define:\n```python\ndef ngramas(texto, n):\n    analizador = CountVectorizer(ngram_range=(n, n)).build_analyzer()\n    return analizador(texto)\n```\n¿Qué devuelve `ngramas('conductor no amabl', 2)` y qué hace el analizador con tokens de 1 letra como `'6'` en `'6 de Diciembre'`?",
+          "options": [
+            "Devuelve ['conductor no', 'no amabl']; ignora tokens de 1 carácter.",
+            "Devuelve ['conductor', 'no', 'amabl', 'conductor no', 'no amabl']; conserva todo dígito suelto.",
+            "Devuelve ['conductor no amabl'] con prefijo 'num_'.",
+            "Devuelve un diccionario con los conteos de cada bigrama; lanza advertencia con tokens cortos."
+          ],
+          "correct": 0,
+          "feedback": "CountVectorizer(ngram_range=(2, 2)).build_analyzer() retorna la función interna que segmenta en bigramas: ['conductor no', 'no amabl']. Por su token_pattern por defecto (2+ caracteres), ignora tokens de un solo carácter."
+        },
+        {
+          "id": "s14-nl-044",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A5 se ejecuta:\n```python\nmini = ['conductor amabl', 'conductor no amabl', 'no esper']\nvec_mini = CountVectorizer(ngram_range=(1, 2))\nM = vec_mini.fit_transform(mini)\npd.DataFrame(M.toarray(), columns=vec_mini.get_feature_names_out())\n```\n¿Cuántas columnas tiene la tabla resultante y qué valor tiene `no amabl` frente a `amabl` en `doc 1` y `doc 2`?",
+          "options": [
+            "Tiene 4 columnas; 'amabl' vale 0 en doc 1 y 1 en doc 2, diferenciando ambos comentarios.",
+            "Tiene 8 columnas; 'amabl' vale 1 en ambos, pero 'no amabl' vale 1 solo en doc 2.",
+            "Tiene 6 columnas; tanto 'amabl' como 'no amabl' valen 1 en los dos documentos.",
+            "Tiene 5 columnas; 'no amabl' solo aparece si se configura binary=True en CountVectorizer."
+          ],
+          "correct": 1,
+          "feedback": "Hay 4 unigramas ('amabl', 'conductor', 'esper', 'no') + 4 bigramas ('conductor amabl', 'conductor no', 'no amabl', 'no esper') = 8 columnas. 'amabl' vale 1 en doc 1 y doc 2 (no distingue), pero 'no amabl' vale 1 únicamente en doc 2."
+        },
+        {
+          "id": "s14-nl-045",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A6 se mide el tamaño del vocabulario solo sobre `X_train` (480 filas):\n```python\ndef tamano_vocabulario(rango):\n    vec = TfidfVectorizer(ngram_range=rango).fit(X_train)\n    return len(vec.vocabulary_)\n```\nSi `(1, 1)` da `106` términos y `(2, 2)` da `528`, ¿cuánto da `(1, 2)` y por qué no se usa `fit(X)` completo?",
+          "options": [
+            "Da 422 (528 - 106); se usa X_train porque TfidfVectorizer falla si recibe más de 500 filas.",
+            "Da 55 968 (106 × 528); se usa X_train para que las stopwords no ingresen al vocabulario.",
+            "Da 634 (106 + 528); usar solo X_train evita fuga de datos del test al vocabulario.",
+            "Da 528 igual que (2, 2); ajustar sobre X completo solo afecta cuando use_idf es False."
+          ],
+          "correct": 2,
+          "feedback": "(1, 2) reúne todos los unigramas (106) y bigramas (528), sumando exactamente 634 términos. Ajustar exclusivamente sobre X_train evita que palabras del conjunto de prueba entren al vocabulario (data leakage)."
+        },
+        {
+          "id": "s14-nl-046",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A7 se evalúa:\n```python\ndef crear_modelo(rango):\n    return Pipeline([\n        ('tfidf', TfidfVectorizer(ngram_range=rango)),\n        ('clf', LogisticRegression(max_iter=1000, random_state=42)),\n    ])\nf1_uni = cross_val_score(crear_modelo((1, 1)), X_train, y_train, cv=5, scoring='f1_macro')\n```\n¿Por qué el vectorizador va dentro de un `Pipeline` al llamar a `cross_val_score()`?",
+          "options": [
+            "Porque cross_val_score() exige sintácticamente un Pipeline y rechaza modelos LogisticRegression sueltos.",
+            "Porque sin Pipeline no se puede calcular F1 macro ni estratificar las 5 particiones en clasificación.",
+            "Para entrenar logística primero y vectorizar después.",
+            "Para ajustar vocabulario e idf solo con los 4 folds de train de cada partición (sin fuga)."
+          ],
+          "correct": 3,
+          "feedback": "Si se vectorizara todo X_train antes de la validación cruzada, cada fold de validación filtraría vocabulario e idf hacia el entrenamiento. Al encapsular TfidfVectorizer dentro del Pipeline, cada una de las 5 particiones aprende solo de sus 4 folds de train."
+        },
+        {
+          "id": "s14-nl-047",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A8 se evalúan `modelo_uni` `(1, 1)` y `modelo_ng` `(2, 2)` en `X_test` (120 reseñas):\n```python\nprint('Errores:', (pred_uni != y_test).sum(), '|', (pred_ng != y_test).sum())\n```\nLa salida imprime `18 | 1` (F1 macro `0.850` vs `0.992`). ¿Qué hace `.sum()` sobre `pred != y_test` y qué rol cumple `X_test` aquí?",
+          "options": [
+            "Cuenta cuántos errores hay (True=1); X_test confirma una vez la elección ya hecha en CV.",
+            "Suma las probabilidades mal predichas; X_test sirve para reajustar ngram_range a (1, 3) si falla.",
+            "Cuenta cuántas reseñas coinciden en ambas predicciones; X_test aprende los últimos bigramas faltantes.",
+            "Calcula MSE entre etiquetas y evita entrenar al 100%."
+          ],
+          "correct": 0,
+          "feedback": "pred != y_test produce un arreglo booleano (True donde la predicción falla, equivalente a 1) y .sum() cuenta el total de errores (18 vs 1 de 120). X_test se evalúa una sola vez para confirmar el rango elegido en la validación cruzada."
+        },
+        {
+          "id": "s14-nl-048",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A9 se extraen los pesos del modelo de bigramas:\n```python\nvec = modelo_ng.named_steps['tfidf']\nclf = modelo_ng.named_steps['clf']\ncoef = pd.Series(clf.coef_[0], index=vec.get_feature_names_out())\nprint(coef.sort_values().head(10))\n```\n¿Por qué se usa `coef_[0]` y qué muestra `coef.sort_values().head(10)`?",
+          "options": [
+            "coef_[0] toma el primer documento de prueba; head(10) muestra los 10 bigramas más positivos.",
+            "coef_[0] toma la única fila de pesos binarios; head(10) lista los 10 más negativos.",
+            "coef_[0] selecciona el primer fold de validación cruzada; head(10) imprime términos OOV.",
+            "coef_[0] da el intercepto y head(10) ordena A-Z."
+          ],
+          "correct": 1,
+          "feedback": "En clasificación binaria, LogisticRegression guarda una matriz coef_ de shape (1, n_features), por lo que coef_[0] extrae la serie de pesos. sort_values() ordena de menor a mayor y .head(10) muestra los 10 bigramas que más empujan hacia Negativo (ej. 'no recom' -3.95)."
+        },
+        {
+          "id": "s14-nl-049",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Observa el Bloque A10:\n```python\nmal_uni = pred_uni != y_test\nbien_ng = pred_ng == y_test\ncorregidos = mal_uni & bien_ng\nfilas = X_test[corregidos].index\n```\nSi `corregidos.sum()` devuelve `18`, ¿qué selecciona `corregidos` y por qué se extrae `.index`?",
+          "options": [
+            "Selecciona los comentarios errados por ambos modelos; .index devuelve la matriz TF-IDF completa.",
+            "Selecciona únicamente comentarios que no contienen la palabra 'no'; .index ordena alfabéticamente.",
+            "Selecciona casos donde falla (1, 1) y acierta (2, 2); .index recupera filas originales en df.",
+            "Selecciona los comentarios del conjunto de entrenamiento; .index cuenta cuántas palabras tiene cada texto."
+          ],
+          "correct": 2,
+          "feedback": "El operador & combina ambas condiciones booleanas: selecciona los 18 comentarios de X_test en los que el modelo de unigramas falló pero el de bigramas acertó. X_test[corregidos].index recupera sus índices originales para mostrar el texto crudo en df."
+        },
+        {
+          "id": "s14-nl-050",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque B2 se exporta a `modelo_transporte_ngramas.pkl` y luego se inspecciona un texto nuevo:\n```python\nbigramas = ngramas(limpios[1], 2)\ncoef_final.reindex(bigramas).round(2)\n```\n¿Qué ocurre cuando bigramas como `'amabl bus'` o `'bus lleg'` no existen en el vocabulario de 564 términos, y qué devuelve `modelo.predict_proba(limpios)[:, 1]`?",
+          "options": [
+            "reindex() lanza un KeyError inmediato; predict_proba()[:, 1] devuelve la clase entera 0 o 1.",
+            "reindex() asigna automáticamente peso 1.0 a lo desconocido; predict_proba()[:, 1] da P(negativo).",
+            "reindex() elimina esos términos del DataFrame permanentemente; predict_proba()[:, 1] da el intercepto.",
+            "reindex() pone NaN en términos OOV sin error; predict_proba()[:, 1] devuelve P(positivo)."
+          ],
+          "correct": 3,
+          "feedback": "coef_final.reindex(bigramas) busca cada bigrama y coloca NaN (Not a Number) en los que nunca estuvieron en entrenamiento ('amabl bus', 'bus lleg'), ignorándolos sin error. predict_proba() devuelve [P(neg), P(pos)], así que [:, 1] toma P(positivo)."
         }
       ]
     },
@@ -17713,7 +17993,7 @@ window.QUIZ_DATA = {
         },
         {
           "value": "semana14nlp",
-          "label": "Semana 14 · NLP y Preprocesamiento (30)"
+          "label": "Semana 14 · NLP y Preprocesamiento (50)"
         },
         {
           "value": "incorrect",
@@ -18144,6 +18424,286 @@ window.QUIZ_DATA = {
           ],
           "correct": 1,
           "feedback": "modelo_sentimiento.pkl guarda el vectorizador (vocabulario de 187 stems e idf) y la regresión logística, pero NO guarda preprocesar() ni marcar_negaciones(). Si se pasa texto crudo ('hornado', 'rico'), no coincide con 'horn' ni 'no_ric', dando P(positiva)=0.48 sin información."
+        },
+        {
+          "id": "s14-nl-031",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué es un n-grama en NLP y cuántos bigramas (n=2) se obtienen de una cadena preprocesada con 5 tokens?",
+          "options": [
+            "Es el conjunto de 5 raíces sin duplicados del texto; siempre genera exactamente 5 bigramas.",
+            "Secuencia de n tokens consecutivos tratados como unidad; 5 tokens dan 4 bigramas.",
+            "Es cualquier par de palabras tomadas sin importar su distancia en la oración; salen 10 bigramas.",
+            "Es la lista de stopwords que rodean a un verbo; de 5 tokens salen 2 bigramas."
+          ],
+          "correct": 1,
+          "feedback": "Un n-grama es una secuencia contigua de n tokens consecutivos que forma un solo término del vocabulario. Un texto de k tokens produce k − n + 1 n-gramas de tamaño n: con k=5 y n=2 se obtienen 5 − 2 + 1 = 4 bigramas."
+        },
+        {
+          "id": "s14-nl-032",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el corpus de transporte, la palabra 'no' aparece en el 87% de comentarios negativos y en el 63% de positivos. ¿Por qué conservar 'no' suelto con unigramas no basta?",
+          "options": [
+            "Porque 'no' recibe peso negativo (-4.16) y castiga comentarios positivos como 'no hubo problemas'.",
+            "Porque CountVectorizer elimina todas las palabras de dos letras aunque se quiten de stopwords.",
+            "Porque el stemmer convierte 'no' y 'noche' en la misma raíz 'n' generando colisiones en el vector.",
+            "Porque en unigramas 'no' solo aparece en comentarios negativos y nunca en los positivos del entrenamiento."
+          ],
+          "correct": 0,
+          "feedback": "Al aparecer en el 87% de negativos frente al 63% de positivos, la regresión logística asigna a 'no' un coeficiente muy negativo (-4.16). Así, en positivos como 'No hubo problemas...' (P=0.32 en unigramas), 'no' suelto arrastra la predicción hacia negativo."
+        },
+        {
+          "id": "s14-nl-033",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿En qué se diferencia el manejo de negaciones del taller de refuerzo (n-gramas) frente al pipeline anterior de 'no_'?",
+          "options": [
+            "El taller de n-gramas conserva todas las stopwords estándar sin modificarlas y usa spaCy para lematizar.",
+            "El taller anterior creaba un token 'no_amabl' manual; el de n-gramas borra 'no' antes de vectorizar.",
+            "Antes se unía 'no_' al siguiente token; ahora se deja 'no' suelto y ngram_range forma 'no amabl'.",
+            "Ambos métodos eliminan las partículas 'no', 'ni' y 'nada' durante el paso 3 antes del stemming."
+          ],
+          "correct": 2,
+          "feedback": "En el taller anterior se programó marcar_negaciones() para unir 'no_' con la siguiente palabra con contenido. En el taller de n-gramas simplemente se excluye NEGACIONES de stopwords (stops_sin_neg) y TfidfVectorizer(ngram_range=(2, 2)) crea el bigrama 'no amabl'."
+        },
+        {
+          "id": "s14-nl-034",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Qué información lingüística recuperan los bigramas frente a una bolsa de unigramas, según los casos 'lleg tard' (-1.10) vs 'tard lleg' (+0.52)?",
+          "options": [
+            "Permiten traducir frases de inglés a español sin diccionario.",
+            "Sustituyen automáticamente los sinónimos mediante redes neuronales recurrentes dentro de TfidfVectorizer.",
+            "Eliminan todas las palabras negativas del vocabulario para que el intercepto valga cero.",
+            "Conservan el orden local y distinguen con qué palabra vecina aparece un término o negación."
+          ],
+          "correct": 3,
+          "feedback": "En unigramas, 'llegó tarde' y 'en la tarde llegué rápido' comparten idénticos tokens ('lleg', 'tard'). Los bigramas conservan el orden contiguo creando columnas separadas ('lleg tard' negativo -1.10 vs 'tard lleg' positivo +0.52; 'conductor amabl' +1.69 vs 'no amabl' -0.57)."
+        },
+        {
+          "id": "s14-nl-035",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En scikit-learn, ¿qué incluye en el vocabulario el parámetro ngram_range=(2, 2) en comparación con ngram_range=(1, 2)?",
+          "options": [
+            "(2, 2) incluye solo bigramas, mientras que (1, 2) incluye unigramas y bigramas.",
+            "(2, 2) incluye dos copias de cada unigrama y (1, 2) incluye unigramas, bigramas y trigramas.",
+            "(2, 2) ignora términos largos y (1, 2) exige mínimo 2 docs.",
+            "(2, 2) limita el vocabulario a 2 columnas por reseña y (1, 2) solo toma la primera y la segunda palabra."
+          ],
+          "correct": 0,
+          "feedback": "ngram_range=(min_n, max_n) incluye todos los n-gramas de tamaño entre min_n y max_n inclusive. Así, (1, 1) son solo unigramas (por defecto), (1, 2) une unigramas + bigramas y (2, 2) usa exclusivamente bigramas."
+        },
+        {
+          "id": "s14-nl-036",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué en el comentario «el bus llegó muy tarde» conviene quitar las stopwords ANTES de formar los bigramas?",
+          "options": [
+            "Porque CountVectorizer da error con adverbios en un bigrama.",
+            "Porque quitar 'muy' primero evita crear pares espurios ('lleg muy', 'muy tard') y forma 'lleg tard'.",
+            "Porque las stopwords solo pueden eliminarse después de calcular los coeficientes de Regresión Logística.",
+            "Porque conservar 'muy' duplica el tamaño de las matrices densas sin aumentar el número de columnas."
+          ],
+          "correct": 1,
+          "feedback": "Si no se filtran stopwords antes de construir n-gramas, palabras vacías frecuentes ('muy', 'el', 'fue') se intercalan rompiendo patrones útiles: en vez de 'lleg tard', se generarían 'lleg muy' y 'muy tard', dispersando el vocabulario."
+        },
+        {
+          "id": "s14-nl-037",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Al pasar de ngram_range=(1, 2) a (1, 3), el vocabulario sube de 634 a 1 757 términos (con 480 filas de train), pero el F1 CV baja de 0.931 a 0.929. ¿Por qué?",
+          "options": [
+            "Porque LogisticRegression no puede converger cuando el número de columnas supera las 1 000 características.",
+            "Porque ngram_range=(1, 3) descarta los unigramas y bigramas útiles dejando únicamente los trigramas.",
+            "Porque casi todos los trigramas salen en 1 o 2 textos, causando alta dispersión y sobreajuste.",
+            "Porque TfidfVectorizer asigna idf=0 a cualquier término compuesto por tres palabras consecutivas."
+          ],
+          "correct": 2,
+          "feedback": "Agregar 1 123 trigramas genera muchas más columnas (1 757) que documentos (480). Casi todos aparecen apenas 1–2 veces, produciendo alta dimensionalidad y dispersión (sparsity): aportan ruido estadístico sin generalizar mejor."
+        },
+        {
+          "id": "s14-nl-038",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué se comparan los rangos (1, 1), (1, 2), (1, 3) y (2, 2) con cross_val_score() sobre X_train en lugar de evaluarlos todos directamente sobre X_test?",
+          "options": [
+            "Porque cross_val_score() entrena más rápido que fit() al usar un solo fold por cada configuración.",
+            "Porque TfidfVectorizer no implementa el método transform() cuando ngram_range es distinto de (1, 1).",
+            "Porque usar el 20% de X_test impide calcular F1 macro.",
+            "Para no elegir hiperparámetros usando X_test y evitar fuga de datos al vectorizar por fold."
+          ],
+          "correct": 3,
+          "feedback": "Si se elige ngram_range mirando X_test, se filtra información de prueba al diseño (sobreajuste al test). Con cross_val_score(..., cv=5) sobre X_train dentro de un Pipeline, cada fold ajusta el vocabulario solo con sus 4 particiones de entrenamiento."
+        },
+        {
+          "id": "s14-nl-039",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el modelo final de bigramas, si el comentario nuevo «el bus no fue lento» solo produce bigramas desconocidos ('bus no', 'no lent' → NaN), ¿cómo predice P(positivo)?",
+          "options": [
+            "El vector queda en ceros y predice solo con el intercepto (~0.55).",
+            "La función predict_proba() lanza un KeyError al no hallar esas columnas en el vocabulario.",
+            "Calcula el promedio de todos los coeficientes negativos del modelo y devuelve siempre P = 0.00.",
+            "Asigna peso idf = 1.0 a cada bigrama nuevo para estimar su probabilidad mediante una regresión lineal."
+          ],
+          "correct": 0,
+          "feedback": "Cuando ningún bigrama del texto coincide con el vocabulario entrenado, su vector TF-IDF queda todo en ceros. Al evaluar la sigmoide sobre w·x + b = 0 + b, la probabilidad depende únicamente del sesgo/intercepto (b ≈ +0.20 → σ(0.20) ≈ 0.55)."
+        },
+        {
+          "id": "s14-nl-040",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "¿Por qué el modelo de bigramas (2, 2) falla en «el conductor no fue nada amable» dando P(positivo) = 0.60?",
+          "options": [
+            "Porque 'fue' no es stopword y forma el bigrama 'no fue', ocultando a 'amabl' del vocabulario.",
+            "Porque la ventana de 2 tokens forma 'no nad' (+0.76, visto en 'nada lento') y 'nad amabl' es OOV.",
+            "Porque el stemmer borra 'nada' de lista_stopwords.",
+            "Porque en bigramas la regresión logística ignora las palabras negativas cuando hay un adjetivo al final."
+          ],
+          "correct": 1,
+          "feedback": "Un bigrama solo mira 2 tokens contiguos: tras quitar 'fue', quedan 'conductor no nad amabl'. Se forman 'conductor no' (-0.60), 'no nad' (+0.76, aprendido en 'no fue nada lento') y 'nad amabl' (NaN/OOV), rompiendo el vínculo 'no' → 'amabl'."
+        },
+        {
+          "id": "s14-nl-041",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A2 del cuaderno se ejecuta:\n```python\ntiene_no = df['comentario'].str.contains(r'\\bno\\b', case=False)\nprint(tiene_no.groupby(df['sentimiento']).mean().round(2))\n```\n¿Para qué se colocan los delimitadores `\\b` en `r'\\bno\\b'` y qué muestra la salida `0 -> 0.87`, `1 -> 0.63`?",
+          "options": [
+            "Elimina la palabra 'no' de la columna y muestra el accuracy obtenido antes de vectorizar.",
+            "Cuenta apariciones de 'no' y divide entre 600.",
+            "Marca bordes de palabra (evita 'noche') e indica la proporción con 'no' en cada clase.",
+            "Convierte a minúsculas solo las negaciones y verifica si las clases 0 y 1 están desbalanceadas."
+          ],
+          "correct": 2,
+          "feedback": "\\b marca límite de palabra para detectar únicamente la palabra aislada 'no' sin contar subcadenas dentro de 'noche' o 'bueno'; case=False ignora mayúsculas. groupby().mean() muestra que el 87% de negativos y 63% de positivos contienen 'no'."
+        },
+        {
+          "id": "s14-nl-042",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Observa el Bloque A3:\n```python\nNEGACIONES = {'no', 'ni', 'nada', 'nunca', 'jamas', 'tampoco'}\nstops_sin_neg = lista_stopwords - NEGACIONES\ndef preprocesar(texto):\n    texto = normalizar(texto)\n    tokens = pd.Series(word_tokenize(texto, language='spanish'))\n    tokens = tokens[~tokens.isin(stops_sin_neg)]\n    stems = tokens.map(stemmer.stem)\n    return ' '.join(stems)\n```\n¿Qué hace `~` en `tokens[~tokens.isin(stops_sin_neg)]` y qué devuelve para `'¡El conductor NO fue amable y el Metro llegó tarde!'`?",
+          "options": [
+            "Conserva solo las stopwords; devuelve 'el fue y el'.",
+            "Aplica stemming a cada palabra; devuelve 'conductor no_amabl metr lleg tard'.",
+            "Elimina únicamente los signos repetidos; devuelve 'el conductor no fue amable metro llego tarde'.",
+            "Invierte la máscara booleana (deja no-stopwords); devuelve 'conductor no amabl metr lleg tard'."
+          ],
+          "correct": 3,
+          "feedback": "tokens.isin(stops_sin_neg) es True para stopwords; ~ invierte el booleano para conservar el resto (manteniendo 'no' porque se restó NEGACIONES). Luego stemiza cada token y devuelve 'conductor no amabl metr lleg tard'."
+        },
+        {
+          "id": "s14-nl-043",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A4 se define:\n```python\ndef ngramas(texto, n):\n    analizador = CountVectorizer(ngram_range=(n, n)).build_analyzer()\n    return analizador(texto)\n```\n¿Qué devuelve `ngramas('conductor no amabl', 2)` y qué hace el analizador con tokens de 1 letra como `'6'` en `'6 de Diciembre'`?",
+          "options": [
+            "Devuelve ['conductor no', 'no amabl']; ignora tokens de 1 carácter.",
+            "Devuelve ['conductor', 'no', 'amabl', 'conductor no', 'no amabl']; conserva todo dígito suelto.",
+            "Devuelve ['conductor no amabl'] con prefijo 'num_'.",
+            "Devuelve un diccionario con los conteos de cada bigrama; lanza advertencia con tokens cortos."
+          ],
+          "correct": 0,
+          "feedback": "CountVectorizer(ngram_range=(2, 2)).build_analyzer() retorna la función interna que segmenta en bigramas: ['conductor no', 'no amabl']. Por su token_pattern por defecto (2+ caracteres), ignora tokens de un solo carácter."
+        },
+        {
+          "id": "s14-nl-044",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A5 se ejecuta:\n```python\nmini = ['conductor amabl', 'conductor no amabl', 'no esper']\nvec_mini = CountVectorizer(ngram_range=(1, 2))\nM = vec_mini.fit_transform(mini)\npd.DataFrame(M.toarray(), columns=vec_mini.get_feature_names_out())\n```\n¿Cuántas columnas tiene la tabla resultante y qué valor tiene `no amabl` frente a `amabl` en `doc 1` y `doc 2`?",
+          "options": [
+            "Tiene 4 columnas; 'amabl' vale 0 en doc 1 y 1 en doc 2, diferenciando ambos comentarios.",
+            "Tiene 8 columnas; 'amabl' vale 1 en ambos, pero 'no amabl' vale 1 solo en doc 2.",
+            "Tiene 6 columnas; tanto 'amabl' como 'no amabl' valen 1 en los dos documentos.",
+            "Tiene 5 columnas; 'no amabl' solo aparece si se configura binary=True en CountVectorizer."
+          ],
+          "correct": 1,
+          "feedback": "Hay 4 unigramas ('amabl', 'conductor', 'esper', 'no') + 4 bigramas ('conductor amabl', 'conductor no', 'no amabl', 'no esper') = 8 columnas. 'amabl' vale 1 en doc 1 y doc 2 (no distingue), pero 'no amabl' vale 1 únicamente en doc 2."
+        },
+        {
+          "id": "s14-nl-045",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A6 se mide el tamaño del vocabulario solo sobre `X_train` (480 filas):\n```python\ndef tamano_vocabulario(rango):\n    vec = TfidfVectorizer(ngram_range=rango).fit(X_train)\n    return len(vec.vocabulary_)\n```\nSi `(1, 1)` da `106` términos y `(2, 2)` da `528`, ¿cuánto da `(1, 2)` y por qué no se usa `fit(X)` completo?",
+          "options": [
+            "Da 422 (528 - 106); se usa X_train porque TfidfVectorizer falla si recibe más de 500 filas.",
+            "Da 55 968 (106 × 528); se usa X_train para que las stopwords no ingresen al vocabulario.",
+            "Da 634 (106 + 528); usar solo X_train evita fuga de datos del test al vocabulario.",
+            "Da 528 igual que (2, 2); ajustar sobre X completo solo afecta cuando use_idf es False."
+          ],
+          "correct": 2,
+          "feedback": "(1, 2) reúne todos los unigramas (106) y bigramas (528), sumando exactamente 634 términos. Ajustar exclusivamente sobre X_train evita que palabras del conjunto de prueba entren al vocabulario (data leakage)."
+        },
+        {
+          "id": "s14-nl-046",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A7 se evalúa:\n```python\ndef crear_modelo(rango):\n    return Pipeline([\n        ('tfidf', TfidfVectorizer(ngram_range=rango)),\n        ('clf', LogisticRegression(max_iter=1000, random_state=42)),\n    ])\nf1_uni = cross_val_score(crear_modelo((1, 1)), X_train, y_train, cv=5, scoring='f1_macro')\n```\n¿Por qué el vectorizador va dentro de un `Pipeline` al llamar a `cross_val_score()`?",
+          "options": [
+            "Porque cross_val_score() exige sintácticamente un Pipeline y rechaza modelos LogisticRegression sueltos.",
+            "Porque sin Pipeline no se puede calcular F1 macro ni estratificar las 5 particiones en clasificación.",
+            "Para entrenar logística primero y vectorizar después.",
+            "Para ajustar vocabulario e idf solo con los 4 folds de train de cada partición (sin fuga)."
+          ],
+          "correct": 3,
+          "feedback": "Si se vectorizara todo X_train antes de la validación cruzada, cada fold de validación filtraría vocabulario e idf hacia el entrenamiento. Al encapsular TfidfVectorizer dentro del Pipeline, cada una de las 5 particiones aprende solo de sus 4 folds de train."
+        },
+        {
+          "id": "s14-nl-047",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A8 se evalúan `modelo_uni` `(1, 1)` y `modelo_ng` `(2, 2)` en `X_test` (120 reseñas):\n```python\nprint('Errores:', (pred_uni != y_test).sum(), '|', (pred_ng != y_test).sum())\n```\nLa salida imprime `18 | 1` (F1 macro `0.850` vs `0.992`). ¿Qué hace `.sum()` sobre `pred != y_test` y qué rol cumple `X_test` aquí?",
+          "options": [
+            "Cuenta cuántos errores hay (True=1); X_test confirma una vez la elección ya hecha en CV.",
+            "Suma las probabilidades mal predichas; X_test sirve para reajustar ngram_range a (1, 3) si falla.",
+            "Cuenta cuántas reseñas coinciden en ambas predicciones; X_test aprende los últimos bigramas faltantes.",
+            "Calcula MSE entre etiquetas y evita entrenar al 100%."
+          ],
+          "correct": 0,
+          "feedback": "pred != y_test produce un arreglo booleano (True donde la predicción falla, equivalente a 1) y .sum() cuenta el total de errores (18 vs 1 de 120). X_test se evalúa una sola vez para confirmar el rango elegido en la validación cruzada."
+        },
+        {
+          "id": "s14-nl-048",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque A9 se extraen los pesos del modelo de bigramas:\n```python\nvec = modelo_ng.named_steps['tfidf']\nclf = modelo_ng.named_steps['clf']\ncoef = pd.Series(clf.coef_[0], index=vec.get_feature_names_out())\nprint(coef.sort_values().head(10))\n```\n¿Por qué se usa `coef_[0]` y qué muestra `coef.sort_values().head(10)`?",
+          "options": [
+            "coef_[0] toma el primer documento de prueba; head(10) muestra los 10 bigramas más positivos.",
+            "coef_[0] toma la única fila de pesos binarios; head(10) lista los 10 más negativos.",
+            "coef_[0] selecciona el primer fold de validación cruzada; head(10) imprime términos OOV.",
+            "coef_[0] da el intercepto y head(10) ordena A-Z."
+          ],
+          "correct": 1,
+          "feedback": "En clasificación binaria, LogisticRegression guarda una matriz coef_ de shape (1, n_features), por lo que coef_[0] extrae la serie de pesos. sort_values() ordena de menor a mayor y .head(10) muestra los 10 bigramas que más empujan hacia Negativo (ej. 'no recom' -3.95)."
+        },
+        {
+          "id": "s14-nl-049",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "Observa el Bloque A10:\n```python\nmal_uni = pred_uni != y_test\nbien_ng = pred_ng == y_test\ncorregidos = mal_uni & bien_ng\nfilas = X_test[corregidos].index\n```\nSi `corregidos.sum()` devuelve `18`, ¿qué selecciona `corregidos` y por qué se extrae `.index`?",
+          "options": [
+            "Selecciona los comentarios errados por ambos modelos; .index devuelve la matriz TF-IDF completa.",
+            "Selecciona únicamente comentarios que no contienen la palabra 'no'; .index ordena alfabéticamente.",
+            "Selecciona casos donde falla (1, 1) y acierta (2, 2); .index recupera filas originales en df.",
+            "Selecciona los comentarios del conjunto de entrenamiento; .index cuenta cuántas palabras tiene cada texto."
+          ],
+          "correct": 2,
+          "feedback": "El operador & combina ambas condiciones booleanas: selecciona los 18 comentarios de X_test en los que el modelo de unigramas falló pero el de bigramas acertó. X_test[corregidos].index recupera sus índices originales para mostrar el texto crudo en df."
+        },
+        {
+          "id": "s14-nl-050",
+          "category": "semana14nlp",
+          "categoryName": "Semana 14 · NLP y Preprocesamiento",
+          "text": "En el Bloque B2 se exporta a `modelo_transporte_ngramas.pkl` y luego se inspecciona un texto nuevo:\n```python\nbigramas = ngramas(limpios[1], 2)\ncoef_final.reindex(bigramas).round(2)\n```\n¿Qué ocurre cuando bigramas como `'amabl bus'` o `'bus lleg'` no existen en el vocabulario de 564 términos, y qué devuelve `modelo.predict_proba(limpios)[:, 1]`?",
+          "options": [
+            "reindex() lanza un KeyError inmediato; predict_proba()[:, 1] devuelve la clase entera 0 o 1.",
+            "reindex() asigna automáticamente peso 1.0 a lo desconocido; predict_proba()[:, 1] da P(negativo).",
+            "reindex() elimina esos términos del DataFrame permanentemente; predict_proba()[:, 1] da el intercepto.",
+            "reindex() pone NaN en términos OOV sin error; predict_proba()[:, 1] devuelve P(positivo)."
+          ],
+          "correct": 3,
+          "feedback": "coef_final.reindex(bigramas) busca cada bigrama y coloca NaN (Not a Number) en los que nunca estuvieron en entrenamiento ('amabl bus', 'bus lleg'), ignorándolos sin error. predict_proba() devuelve [P(neg), P(pos)], así que [:, 1] toma P(positivo)."
         }
       ]
     }
