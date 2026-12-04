@@ -5278,6 +5278,10 @@ window.QUIZ_DATA = {
           "label": "Semana 14 · NLP y Preprocesamiento (50)"
         },
         {
+          "value": "semana15emb",
+          "label": "Semana 15 · Word Embeddings (30)"
+        },
+        {
           "value": "incorrect",
           "label": "Solo Preguntas Erradas"
         },
@@ -12160,6 +12164,426 @@ window.QUIZ_DATA = {
           ],
           "correct": 3,
           "feedback": "coef_final.reindex(bigramas) busca cada bigrama y coloca NaN (Not a Number) en los que nunca estuvieron en entrenamiento ('amabl bus', 'bus lleg'), ignorándolos sin error. predict_proba() devuelve [P(neg), P(pos)], así que [:, 1] toma P(positivo)."
+        },
+        {
+          "id": "s15-we-001",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué caracteriza a un word embedding frente a representaciones como one-hot o TF-IDF?",
+          "options": [
+            "Es un vector denso de 50 a 300 reales sin dimensiones con nombre.",
+            "Es un vector disperso con una columna por palabra única.",
+            "Asigna un 1 en la posición exacta de la palabra y 0 en el resto de columnas del vocabulario.",
+            "Asigna a cada dimensión el conteo absoluto de signos, tildes y emojis presentes en cada reseña."
+          ],
+          "correct": 0,
+          "feedback": "Un word embedding es un vector denso (casi todos sus valores ≠ 0) de baja dimensión (50–300 números reales) que representa el significado completo en todo el vector sin nombres por columna, a diferencia de one-hot o TF-IDF que son dispersos (casi todo ceros)."
+        },
+        {
+          "id": "s15-we-002",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Cuando Word2Vec entrena con 50 neuronas ocultas (vector_size=50), ¿de dónde salen exactamente los 50 valores del embedding de cada palabra?",
+          "options": [
+            "De las salidas Softmax al descartar la capa oculta.",
+            "De multiplicar la frecuencia TF por la frecuencia inversa de documento IDF de las 50 palabras más comunes.",
+            "De los pesos entre la entrada one-hot y la capa oculta sin activación.",
+            "De aplicar ReLU y Dropout(0.3) sobre los conteos crudos de CountVectorizer antes de entrenar la red."
+          ],
+          "correct": 2,
+          "feedback": "Word2Vec entrena una red neuronal pequeña con entrada one-hot, capa oculta de 50 neuronas sin función de activación y salida Softmax P(vecina). Al finalizar se descarta la salida y la fila de pesos de la entrada a la capa oculta es el embedding."
+        },
+        {
+          "id": "s15-we-003",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué plantea la Hipótesis Distribucional (Harris, 1954; Firth, 1957) en la que se basan los word embeddings?",
+          "options": [
+            "Que las palabras se ordenan por longitud de caracteres.",
+            "Que el significado de una palabra se deduce de las palabras vecinas que la acompañan.",
+            "Que toda palabra con el mismo sufijo gramatical comparte exactamente el mismo vector de sentimiento.",
+            "Que los antónimos siempre reciben vectores opuestos (-1) independientemente de la estructura de la frase."
+          ],
+          "correct": 1,
+          "feedback": "Según la Hipótesis Distribucional ('una palabra se conoce por las palabras que la acompañan'), palabras con contextos similares (como 'excelente' e 'impecable' junto a 'bateria', 'mejor', 'esperaba') reciben vectores cercanos; por esto mismo, los antónimos también pueden quedar cerca."
+        },
+        {
+          "id": "s15-we-004",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Al entrenar Word2Vec, ¿qué controla el parámetro 'window' (ventana)?",
+          "options": [
+            "El número de épocas completas que la red neuronal recorre el corpus antes de guardar los pesos.",
+            "La cantidad mínima de apariciones que requiere una palabra para entrar al vocabulario aprendido.",
+            "Cuántas dimensiones tiene cada vector en w2v.wv.",
+            "Cuántas palabras a cada lado de la palabra central cuentan como contexto."
+          ],
+          "correct": 3,
+          "feedback": "La ventana (window=5 por defecto y en el taller) indica cuántas palabras vecinas a izquierda y derecha alrededor de la palabra central se emparejan como contexto para generar pares (palabra, vecina) en entrenamiento."
+        },
+        {
+          "id": "s15-we-005",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En Word2Vec, ¿cómo funciona la arquitectura CBOW (Continuous Bag of Words, sg=0) y cuándo destaca?",
+          "options": [
+            "Usa las palabras vecinas para predecir la palabra central; rápida con palabras frecuentes.",
+            "Usa la palabra central para predecir cada vecina; supera a Skip-gram en palabras muy raras.",
+            "Construye los vectores con una tabla global de coocurrencias sin entrenar una red por ventana.",
+            "Divide cada palabra en n-gramas de caracteres para crear vectores de palabras nunca vistas."
+          ],
+          "correct": 0,
+          "feedback": "CBOW (sg=0, valor por defecto en Gensim) toma el contexto (las vecinas dentro de la ventana) para predecir la palabra central. Es más rápido computacionalmente y funciona bien con palabras frecuentes."
+        },
+        {
+          "id": "s15-we-006",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Por qué en el taller se elige Skip-gram (sg=1) en lugar de CBOW para entrenar Word2Vec?",
+          "options": [
+            "Usa las vecinas para predecir la palabra central.",
+            "Porque parte de la palabra central hacia cada vecina; rinde mejor en corpus pequeños.",
+            "Porque Skip-gram es el único método que puede generar vectores para palabras fuera del vocabulario.",
+            "Porque CBOW ignora el parámetro vector_size y produce siempre vectores dispersos iguales a TF-IDF."
+          ],
+          "correct": 1,
+          "feedback": "Skip-gram (sg=1) predice cada palabra vecina a partir de la palabra central, generando más pares de entrenamiento por frase; por eso aprovecha mejor corpus pequeños y palabras poco frecuentes."
+        },
+        {
+          "id": "s15-we-007",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Cómo aprende GloVe (Stanford, 2014) los embeddings y cómo suele utilizarse en proyectos reales?",
+          "options": [
+            "Entrena ventana a ventana sobre pedazos de palabra.",
+            "Combina el promedio de TF-IDF con un árbol de decisión para etiquetar reseñas sin contexto.",
+            "Usa una tabla global de coocurrencias por pares y suele descargarse preentrenado.",
+            "Predice únicamente la última palabra de cada cláusula para capturar el alcance de las negaciones."
+          ],
+          "correct": 2,
+          "feedback": "GloVe (Global Vectors) factoriza una tabla global con cuántas veces coocurre cada par de palabras en todo el corpus (en lugar de entrenar ventana a ventana) y normalmente se descarga preentrenado sobre millones de textos."
+        },
+        {
+          "id": "s15-we-008",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué ventaja distintiva aporta FastText (Meta/Facebook, 2016) especialmente útil en idiomas flexivos como el español?",
+          "options": [
+            "Elimina todas las stopwords y negaciones automáticamente antes de calcular la similitud coseno.",
+            "Evita almacenar vectores densos reduciendo siempre la dimensionalidad con PCA a 2 componentes.",
+            "Garantiza que las palabras antónimas obtengan siempre similitud coseno negativa (-1.0).",
+            "Arma vectores combinando pedazos (subpalabras), logrando representar palabras nunca vistas."
+          ],
+          "correct": 3,
+          "feedback": "FastText descompone cada palabra en subpalabras/n-gramas de caracteres ('corriendo' → 'corr', 'orri'...). Al sumar esos pedazos, puede construir un vector útil incluso para palabras fuera de vocabulario o variantes morfológicas del español."
+        },
+        {
+          "id": "s15-we-009",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Por qué se dice que el entrenamiento de Word2Vec es auto-supervisado?",
+          "options": [
+            "Extrae pares (palabra, vecina) del propio texto sin etiquetas manuales.",
+            "Requiere que un anotador humano etiquete previamente si cada palabra del diccionario es sinónimo o antónimo.",
+            "Entrena una regresión logística con las etiquetas de sentimiento (0/1) antes de crear la capa oculta.",
+            "Usa K-Means sobre TF-IDF para etiquetar cada reseña."
+          ],
+          "correct": 0,
+          "feedback": "Word2Vec genera automáticamente pares de entrenamiento (palabra central, vecina) recorriendo el texto con una ventana deslizante, sin requerir etiquetas humanas manuales ni la columna objetivo 'sentimiento'."
+        },
+        {
+          "id": "s15-we-010",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Dados los vectores ilustrados a=(3, 4), b=(4, 3) y c=(4, -3), ¿qué mide la similitud coseno y qué resultado da cos(a, b) frente a cos(a, c)?",
+          "options": [
+            "Mide distancia euclidiana con longitud; cos(a, b)=0.00 y cos(a, c)=0.96.",
+            "Mide dirección (sin magnitud); cos(a, b)=0.96 y cos(a, c)=0.00.",
+            "Mide frecuencia compartida en el corpus; cos(a, b)=24 y cos(a, c)=5.",
+            "Mide solo ||a|| del vector mayor; ambos dan 1.0."
+          ],
+          "correct": 1,
+          "feedback": "cos(a, b) = (a·b) / (||a||·||b||) evalúa dirección sin depender de la magnitud: para a=(3,4) y b=(4,3), (12+12)/(5·5) = 24/25 = 0.96 (muy alineados); para a y c=(4,-3), (12-12)/(5·5) = 0 (perpendiculares, sin relación)."
+        },
+        {
+          "id": "s15-we-011",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el taller, el par 'excelente - pesimo' logra similitud coseno 0.49, mayor que 'excelente - buenisimo' (0.42). ¿Por qué NO se cumple que 1 = sinónimos y -1 = antónimos?",
+          "options": [
+            "Porque Gensim invierte el signo del coseno cuando sg=1 para separar mejor los adjetivos positivos.",
+            "Porque las palabras negativas reciben pesos exactamente opuestos en ángulo de 180 grados.",
+            "Porque el coseno mide cercanía de contexto y los antónimos comparten los mismos huecos.",
+            "Porque 'pesimo' y 'excelente' son tratadas como stopwords y reciben idéntico vector inicial."
+          ],
+          "correct": 2,
+          "feedback": "Word2Vec aprende similitud distribucional (contextos parecidos), no polaridad lógica. Tanto 'excelente' como 'pesimo' ocupan las mismas posiciones gramaticales ('me parecio ___', 'aunque el envio es ___'), quedando cerca; similitudes cercanas a -1 son raras dentro de un mismo corpus."
+        },
+        {
+          "id": "s15-we-012",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el taller, la operación vectorial 'buena - mala + malo' arroja 'bueno' (0.72). ¿Por qué funciona esa aritmética?",
+          "options": [
+            "Porque las palabras aparecen ordenadas alfabéticamente y la resta salta un índice fijo en w2v.wv.",
+            "Porque el coseno entre 'bueno' y 'malo' vale -1.0, anulando exactamente la componente negativa.",
+            "Usa un diccionario morfológico para conjugar adjetivos.",
+            "Porque 'buena - mala' captura la dirección 'negativo → positivo' y se traslada a 'malo'."
+          ],
+          "correct": 3,
+          "feedback": "Aunque 'bueno' y 'malo' tengan similitud positiva (0.45), la diferencia vectorial entre pares guarda relaciones paralelas (como masculino/femenino o negativo→positivo): sumar ese desplazamiento a 'malo' apunta cerca de 'bueno'."
+        },
+        {
+          "id": "s15-we-013",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué riesgo representan los sesgos en word embeddings (ej. 'ingeniero' más cercano a 'él' que a 'ella')?",
+          "options": [
+            "Reproduce asociaciones injustas del corpus y exige auditoría previa.",
+            "El sesgo impide que el algoritmo converja al calcular la similitud coseno en Skip-gram.",
+            "Es solo el intercepto b de la regresión logística.",
+            "Indica que el parámetro vector_size=50 es demasiado grande para un corpus de 800 reseñas."
+          ],
+          "correct": 0,
+          "feedback": "Los embeddings aprenden patrones estadísticos sin criterio ético: si los textos de entrenamiento asocian 'ingeniero' con 'él', el vector refleja y amplifica ese sesgo social, por lo que deben auditarse antes de usarlos en selección o créditos."
+        },
+        {
+          "id": "s15-we-014",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Al proyectar los embeddings de 50 dimensiones a 2D con PCA (diapositiva 13), ¿qué patrón se observa entre ciudades, partes de producto y adjetivos?",
+          "options": [
+            "Elogios y críticas quedan en extremos opuestos del gráfico, totalmente separados entre sí.",
+            "Se agrupan por tema sin etiquetas previas, pero elogios y críticas quedan mezclados.",
+            "Las 231 palabras quedan dispersas al azar porque PCA destruye completamente el significado semántico.",
+            "Las ciudades se mezclan por su frecuencia IDF."
+          ],
+          "correct": 1,
+          "feedback": "Word2Vec agrupa automáticamente por tema sin etiquetas (ciudades en una zona, partes como 'bateria'/'pantalla' en otra y adjetivos en otra), pero los adjetivos positivos y negativos quedan mezclados por ocupar los mismos huecos sintácticos."
+        },
+        {
+          "id": "s15-we-015",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Cómo convierte w2v.wv.get_mean_vector(tokens) una lista de palabras en un único vector de reseña?",
+          "options": [
+            "Concatena los vectores de cada palabra haciendo crecer el número de columnas según la reseña.",
+            "Multiplica los vectores elemento a elemento y reemplaza las palabras desconocidas con unos.",
+            "Normaliza cada vector a longitud 1 y promedia los del vocabulario.",
+            "Toma solo el vector de mayor frecuencia IDF."
+          ],
+          "correct": 2,
+          "feedback": "get_mean_vector() divide cada embedding presente en el vocabulario por su norma L2 (v_i / ||v_i||) para promediar direcciones, ignora palabras OOV (devuelve ceros si ninguna está, o error si la lista está vacía) y entrega siempre 50 dimensiones."
+        },
+        {
+          "id": "s15-we-016",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "El promedio de Word2Vec falla en reseñas como 'La talla no es mala, cumple bien. No me arrepiento' (P=0.37) y 'Aunque la atención fue mala, al final estoy contenta' (P=0.48). ¿Por qué?",
+          "options": [
+            "Porque get_mean_vector() elimina la palabra 'no' junto con las stopwords de NLTK.",
+            "Porque 50 dimensiones son insuficientes para representar más de tres palabras por frase.",
+            "Porque las reseñas positivas siempre deben usar 'excelente' en la primera palabra de la oración.",
+            "Porque promediar pierde orden, alcance de 'no' y cuál es la cláusula final en reseñas mixtas."
+          ],
+          "correct": 3,
+          "feedback": "Al promediar sin orden ni reglas ('no_mala' o bigramas), 'no' y 'mala' suman dos señales negativas independientes, y en reseñas mixtas los elogios y críticas se cancelan sin saber que la frase de cierre decide (algo que resuelven modelos secuenciales o embeddings contextuales)."
+        },
+        {
+          "id": "s15-we-017",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En las 160 reseñas de prueba del taller, TF-IDF logra F1=0.981 (3 errores, 234 cols) frente a Word2Vec promedio F1=0.956 (7 errores, 50 cols). ¿A qué se debe que gane TF-IDF?",
+          "options": [
+            "Word2Vec necesita millones de textos (o preentrenados); con pocos textos cortos TF-IDF es muy fuerte.",
+            "TF-IDF siempre supera a Word2Vec incluso cuando se entrena con miles de millones de documentos.",
+            "Porque 50 dimensiones siempre contienen más información espuria que 234 columnas dispersas.",
+            "Porque Word2Vec se entrenó con 50 épocas y sufrió sobreajuste grave al memorizar etiquetas de sentimiento."
+          ],
+          "correct": 0,
+          "feedback": "Word2Vec entrenado desde cero sobre solo ~11 900 palabras (640 reseñas cortas) carece del volumen masivo (millones de textos o pesos preentrenados) donde los embeddings brillan; en corpus pequeños con opinión explícita, TF-IDF es un baseline muy sólido."
+        },
+        {
+          "id": "s15-we-018",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En frases cortas con adjetivos raros como 'La entrega es desastrosa.' (7 apariciones en train), Word2Vec da P(pos)=0.11 y TF-IDF duda con 0.48. ¿Por qué acierta mejor Word2Vec?",
+          "options": [
+            "Porque TF-IDF asigna un peso fijo igual a cero a toda palabra con menos de 10 apariciones.",
+            "Ubica 'desastrosa' junto a vecinas negativas frecuentes y transfiere ese peso.",
+            "Porque Word2Vec utiliza 'min_count=2' y duplica la cantidad de ejemplos positivos en train.",
+            "Porque 'entrega' y 'desastrosa' tienen coseno -1.0."
+          ],
+          "correct": 1,
+          "feedback": "TF-IDF trata 'desastrosa' como columna aislada con apenas 7 ejemplos etiquetados. En cambio, Word2Vec la posiciona cerca de palabras negativas más frecuentes ('decepcionante', 'mala', 'horrible'), permitiendo que el clasificador transfiera ese peso."
+        },
+        {
+          "id": "s15-we-019",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Al probar 'La entrega es mediocre.' (20 apariciones), tanto TF-IDF (0.524) como Word2Vec (0.502) fallan por poco (>0.5). ¿Qué explica este empate en duda?",
+          "options": [
+            "Que 'mediocre' fue filtrada por min_count=2 y queda ignorada como palabra OOV en ambos modelos.",
+            "Que 'mediocre' es una stopword de NLTK con coseno 0.",
+            "Suele salir en reseñas mixtas positivas ('si bien es mediocre, contento').",
+            "Que 20 apariciones superan el máximo permitido por TfidfVectorizer antes de aplicar smooth_idf."
+          ],
+          "correct": 2,
+          "feedback": "Incluso con embeddings o TF-IDF, si una palabra como 'mediocre' ocurre a menudo dentro de reseñas mixtas cuyo resultado global es positivo ('si bien el envío es mediocre, ... estoy contento'), ambos modelos heredan esa ambigüedad."
+        },
+        {
+          "id": "s15-we-020",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el taller de Word Embeddings, ¿por qué se quitan tildes y stopwords (con stops_sin_neg) pero NO se aplica stemming ni se crean tokens 'no_'?",
+          "options": [
+            "Porque Gensim lanza KeyError si una palabra contiene más de un carácter alfanumérico sin sufijo.",
+            "Porque Word2Vec exige tildes y artículos.",
+            "Porque quitar el stemming convierte el vector denso en una matriz dispersa compatible con TF-IDF.",
+            "Para conservar palabras legibles y dar su propio vector a cada forma ('bueno'/'buena')."
+          ],
+          "correct": 3,
+          "feedback": "Sin stemming, las palabras completas facilitan leer vecinas y analogías ('buena - mala + malo → bueno' requiere distinguir género), y cada forma aprende su propio vector; para negaciones se compara directamente la representación sin reglas 'no_'."
+        },
+        {
+          "id": "s15-we-021",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A3 del cuaderno:\n```python\ndf['tokens'] = df['resena'].apply(preprocesar)\ndf['texto'] = df['tokens'].str.join(' ')\n```\n¿Por qué se guardan esas dos columnas distintas tras ejecutar `preprocesar()`?",
+          "options": [
+            "Word2Vec recibe lista de tokens (tokens), mientras TF-IDF recibe texto unido (texto).",
+            "Word2Vec exige una cadena separada por espacios y TF-IDF requiere obligatoriamente listas Python.",
+            "tokens conserva los emojis y mayúsculas originales, mientras texto contiene los stems recortados.",
+            "train_test_split exige exactamente dos columnas."
+          ],
+          "correct": 0,
+          "feedback": "Gensim Word2Vec(sentences=...) espera una secuencia de listas de strings (tokens por reseña), mientras que TfidfVectorizer de scikit-learn espera una colección de strings completos unidos con .str.join(' ')."
+        },
+        {
+          "id": "s15-we-022",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A6 se entrena el modelo de Gensim:\n```python\nw2v = Word2Vec(\n    sentences=train_df['tokens'].tolist(),\n    vector_size=50, window=5, min_count=2,\n    sg=1, epochs=50, seed=42, workers=1)\n```\nSi el corpus tiene ~11 900 palabras en 640 reseñas, ¿qué pasaría si dejaras los valores por defecto (`min_count=5`, `sg=0`, `epochs=5`)?",
+          "options": [
+            "Aprendería vectores de 50 dimensiones usando Skip-gram y aumentaría el vocabulario de 231 palabras.",
+            "Usaría 100 dims y CBOW con 5 épocas, perdiendo adjetivos raros por exigir 5 apariciones.",
+            "Entrenaría un modelo preentrenado de GloVe automáticamente descargando los pesos de Stanford.",
+            "Dividiría train_df en un 20% de validación interno igual que validation_split en Keras."
+          ],
+          "correct": 1,
+          "feedback": "Por defecto en Gensim: vector_size=100, min_count=5, sg=0 (CBOW), epochs=5 y workers=3. Con min_count=5 en un corpus pequeño se perderían adjetivos poco frecuentes, y con epochs=5 no convergería bien; además workers=1 con seed=42 asegura reproducibilidad."
+        },
+        {
+          "id": "s15-we-023",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A7 se inspecciona un embedding aprendido:\n```python\nvector = w2v.wv['excelente']\nprint(vector.shape)\nprint(vector[[12, 20, 37, 39, 48]].round(2))\n```\n¿Qué imprime `vector.shape` y por qué la diapositiva 4 aclara que 'las dimensiones no tienen nombre'?",
+          "options": [
+            "Imprime (640, 50); solo esas 5 posiciones guardan el significado positivo del sentimiento.",
+            "Imprime (231,); cada índice corresponde a una de las 231 palabras del vocabulario.",
+            "Imprime (50,); ningún índice equivale a un rasgo aislado, sino al vector completo.",
+            "Imprime (5,); la indexación borra las 45 dimensiones restantes del diccionario w2v.wv."
+          ],
+          "correct": 2,
+          "feedback": "w2v.wv['excelente'] devuelve un arreglo NumPy de forma (50,) correspondiente a vector_size=50. Sus dimensiones son latentes sin etiqueta semántica individual (el significado reside distribuido en las 50 coordenadas juntas)."
+        },
+        {
+          "id": "s15-we-024",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A7 se ejecuta `w2v.wv.most_similar('pesimo', topn=6)` y aparece `'estupendo'` (0.52) entre `'horrible'` (0.55) y `'deficiente'` (0.53). ¿Cómo se explica ese resultado en el código?",
+          "options": [
+            "Porque most_similar() ordena alfabéticamente y no por similitud coseno cuando topn es mayor que 4.",
+            "Porque 'estupendo' tiene 5 apariciones negativas debido a un error al quitar tildes con TILDES.",
+            "Porque la función devuelve tanto los vecinos más cercanos (+1) como los más lejanos (-1).",
+            "Porque 'estupendo' y 'pesimo' aparecen en contextos similares ('aunque el envio es ___')."
+          ],
+          "correct": 3,
+          "feedback": "most_similar() ordena por mayor similitud coseno (contextos compartidos). En frases como 'aunque el envío es ___, estoy...', antónimos como 'estupendo' comparten vecinas con 'pesimo', obteniendo similitud alta (0.52)."
+        },
+        {
+          "id": "s15-we-025",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A8 se ejecuta:\n```python\nanalogia = w2v.wv.most_similar(positive=['buena', 'malo'], negative=['mala'], topn=3)\n```\n¿Qué operación calcula internamente y por qué `'buena'` o `'malo'` no salen en la tabla devuelta?",
+          "options": [
+            "Calcula buena - mala + malo → 'bueno' (0.72), excluyendo las palabras de consulta.",
+            "Calcula buena + mala - malo → 'bueno', e incluye únicamente palabras fuera del vocabulario.",
+            "Calcula el promedio de 'buena' y 'malo' eliminando primero las vecinas de 'mala' con similitud menor a 0.5.",
+            "Calcula similarity('buena', 'mala') y stopwords."
+          ],
+          "correct": 0,
+          "feedback": "most_similar(positive=['buena', 'malo'], negative=['mala']) suma los vectores de positive y resta los de negative (buena - mala + malo ≈ bueno, 0.72), y por diseño excluye de los resultados a las palabras pasadas como consulta."
+        },
+        {
+          "id": "s15-we-026",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Observa el Bloque A9:\n```python\ndef vector_resena(tokens):\n    return w2v.wv.get_mean_vector(tokens)\nX_train_w2v = np.vstack(train_df['tokens'].apply(vector_resena))\n```\n¿Qué forma tiene `X_train_w2v` (de 640 reseñas) y qué pasa si llega una reseña con tokens desconocidos (OOV) o una lista vacía `[]`?",
+          "options": [
+            "Forma (640, 231); ignora OOV sin error y con lista vacía devuelve un vector promedio de ceros.",
+            "Forma (640, 50); ignora OOV (da ceros si faltan todas) y falla si está vacía.",
+            "Forma (50, 640); lanza KeyError con cualquier palabra OOV.",
+            "Forma (640, 50); np.vstack reemplaza cada palabra OOV por el vector de la palabra más frecuente."
+          ],
+          "correct": 1,
+          "feedback": "Cada vector de reseña tiene dimensión 50, así que np.vstack apila 640 filas × 50 columnas -> (640, 50). get_mean_vector() ignora palabras fuera del vocabulario (devuelve 50 ceros si ninguna está), pero lanza error si la lista está vacía."
+        },
+        {
+          "id": "s15-we-027",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En la Pregunta de Reflexión 1 del cuaderno se comparan `X_train_tfidf[0].nnz` (14 de 234) y `(X_train_w2v[0] != 0).sum()` (50 de 50). ¿De qué depende el ancho de columnas de cada matriz?",
+          "options": [
+            "TF-IDF depende de vector_size (50) y Word2Vec depende del número de reseñas en train_df (640).",
+            "Ambas matrices dependen exclusivamente del número de palabras distintas que tenga esa primera reseña.",
+            "TF-IDF depende del tamaño del vocabulario (234) y Word2Vec de vector_size (50).",
+            "TF-IDF tiene 234 ceros y Word2Vec varía por fila."
+          ],
+          "correct": 2,
+          "feedback": "TF-IDF es dispersa (14 valores ≠ 0 y 220 ceros) y su ancho (234) depende del vocabulario aprendido. Word2Vec promedio es densa (50 de 50 valores ≠ 0) y su ancho fijo (50) depende únicamente del parámetro vector_size."
+        },
+        {
+          "id": "s15-we-028",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A11:\n```python\nerrores = tabla[tabla['real'] != tabla['pred Word2Vec']]\nprint('Errores de Word2Vec:', len(errores))\n```\nLa salida muestra `7` errores (vs `3` de TF-IDF). ¿Qué patrón comparten esas 7 reseñas y en qué rango cae `P(pos) Word2Vec`?",
+          "options": [
+            "Todas usan palabras OOV nunca vistas; P(pos) vale exactamente 0.0 o 1.0 sin términos medios.",
+            "Todas contienen el adjetivo 'desastrosa'; P(pos) cae siempre por debajo de 0.11.",
+            "Son reseñas cortas de 1 sola palabra positiva; TF-IDF también falla exactamente en las 7.",
+            "Son mixtas o con negación ('no'); P(pos) ronda 0.37 a 0.58 (cerca de 0.5)."
+          ],
+          "correct": 3,
+          "feedback": "Las 7 reseñas donde falla Word2Vec tienen negaciones ('no es mala') o mezcla de elogio y crítica con decisión al final, quedando con probabilidades indecisas cerca de 0.5 (0.37 a 0.58); TF-IDF falla en 3 de esas mismas 7."
+        },
+        {
+          "id": "s15-we-029",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A12 se cuenta la frecuencia de adjetivos en entrenamiento así:\n```python\nconteo = train_df['tokens'].explode().value_counts()\nconteo.reindex(adjetivos)\n```\n¿Qué logra `.explode()` sobre la columna de listas `tokens` y qué devuelve `.reindex(adjetivos)` si falta uno?",
+          "options": [
+            "Despliega cada token en su propia fila para contar frecuencias; reindex pone NaN si falta.",
+            "Convierte la lista de tokens en una matriz TF-IDF; reindex lanza KeyError si falta algún adjetivo.",
+            "Aplica stemming y borra bajo min_count.",
+            "Ordena las reseñas por longitud máxima (55 palabras); reindex sustituye lo faltante por el promedio."
+          ],
+          "correct": 0,
+          "feedback": "Como cada celda de train_df['tokens'] es una lista, .explode() expande cada token a una fila individual para que .value_counts() cuente apariciones en todo el corpus de train. Luego .reindex(adjetivos) consulta los pedidos (devolviendo NaN si falta alguno)."
+        },
+        {
+          "id": "s15-we-030",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En los Bloques B1 y B2 finales:\n```python\nw2v_final.save('w2v_resenas.model')\njoblib.dump(clf_final, 'clasificador_w2v.pkl')\n```\nEl vocabulario pasa de `231` a `232` palabras (`'magnificas'`). ¿Por qué se guardan 2 archivos separados en lugar de un `Pipeline` y cómo se clasifica `'El celular llegó roto...'` si `'roto'` no está?",
+          "options": [
+            "Porque joblib corrompe archivos de texto; 'roto' provoca un KeyError al ejecutar predict_proba.",
+            "Gensim no es de sklearn (no va en Pipeline); get_mean_vector ignora 'roto' sin error.",
+            "Porque w2v_resenas.model ya incluye preprocesar() dentro; 'roto' se añade automáticamente al guardar.",
+            "Porque scikit-learn solo admite Pipeline cuando vector_size vale 100; 'roto' se reemplaza por 'pesima'."
+          ],
+          "correct": 1,
+          "feedback": "Word2Vec es de Gensim (save/load) y no implementa transform de scikit-learn para ir dentro de un Pipeline junto a LogisticRegression (joblib). Al predecir con texto nuevo, deben ejecutarse preprocesar() → vector_nuevo() → predict_proba[:, 1]; get_mean_vector() ignora 'roto' (OOV) y predice 0.09 gracias a 'pesima' y 'devolucion'."
         }
       ]
     },
@@ -18704,6 +19128,450 @@ window.QUIZ_DATA = {
           ],
           "correct": 3,
           "feedback": "coef_final.reindex(bigramas) busca cada bigrama y coloca NaN (Not a Number) en los que nunca estuvieron en entrenamiento ('amabl bus', 'bus lleg'), ignorándolos sin error. predict_proba() devuelve [P(neg), P(pos)], así que [:, 1] toma P(positivo)."
+        }
+      ]
+    },
+    {
+      "id": "semana15_word_embeddings",
+      "titulo": "Semana 15 · Word Embeddings",
+      "categorias": [
+        {
+          "value": "all",
+          "label": "Todas (Semana 15 · Embeddings)"
+        },
+        {
+          "value": "semana15emb",
+          "label": "Semana 15 · Word Embeddings (30)"
+        },
+        {
+          "value": "incorrect",
+          "label": "Solo Preguntas Erradas"
+        },
+        {
+          "value": "bookmarked",
+          "label": "Solo Preguntas Marcadas"
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "s15-we-001",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué caracteriza a un word embedding frente a representaciones como one-hot o TF-IDF?",
+          "options": [
+            "Es un vector denso de 50 a 300 reales sin dimensiones con nombre.",
+            "Es un vector disperso con una columna por palabra única.",
+            "Asigna un 1 en la posición exacta de la palabra y 0 en el resto de columnas del vocabulario.",
+            "Asigna a cada dimensión el conteo absoluto de signos, tildes y emojis presentes en cada reseña."
+          ],
+          "correct": 0,
+          "feedback": "Un word embedding es un vector denso (casi todos sus valores ≠ 0) de baja dimensión (50–300 números reales) que representa el significado completo en todo el vector sin nombres por columna, a diferencia de one-hot o TF-IDF que son dispersos (casi todo ceros)."
+        },
+        {
+          "id": "s15-we-002",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Cuando Word2Vec entrena con 50 neuronas ocultas (vector_size=50), ¿de dónde salen exactamente los 50 valores del embedding de cada palabra?",
+          "options": [
+            "De las salidas Softmax al descartar la capa oculta.",
+            "De multiplicar la frecuencia TF por la frecuencia inversa de documento IDF de las 50 palabras más comunes.",
+            "De los pesos entre la entrada one-hot y la capa oculta sin activación.",
+            "De aplicar ReLU y Dropout(0.3) sobre los conteos crudos de CountVectorizer antes de entrenar la red."
+          ],
+          "correct": 2,
+          "feedback": "Word2Vec entrena una red neuronal pequeña con entrada one-hot, capa oculta de 50 neuronas sin función de activación y salida Softmax P(vecina). Al finalizar se descarta la salida y la fila de pesos de la entrada a la capa oculta es el embedding."
+        },
+        {
+          "id": "s15-we-003",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué plantea la Hipótesis Distribucional (Harris, 1954; Firth, 1957) en la que se basan los word embeddings?",
+          "options": [
+            "Que las palabras se ordenan por longitud de caracteres.",
+            "Que el significado de una palabra se deduce de las palabras vecinas que la acompañan.",
+            "Que toda palabra con el mismo sufijo gramatical comparte exactamente el mismo vector de sentimiento.",
+            "Que los antónimos siempre reciben vectores opuestos (-1) independientemente de la estructura de la frase."
+          ],
+          "correct": 1,
+          "feedback": "Según la Hipótesis Distribucional ('una palabra se conoce por las palabras que la acompañan'), palabras con contextos similares (como 'excelente' e 'impecable' junto a 'bateria', 'mejor', 'esperaba') reciben vectores cercanos; por esto mismo, los antónimos también pueden quedar cerca."
+        },
+        {
+          "id": "s15-we-004",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Al entrenar Word2Vec, ¿qué controla el parámetro 'window' (ventana)?",
+          "options": [
+            "El número de épocas completas que la red neuronal recorre el corpus antes de guardar los pesos.",
+            "La cantidad mínima de apariciones que requiere una palabra para entrar al vocabulario aprendido.",
+            "Cuántas dimensiones tiene cada vector en w2v.wv.",
+            "Cuántas palabras a cada lado de la palabra central cuentan como contexto."
+          ],
+          "correct": 3,
+          "feedback": "La ventana (window=5 por defecto y en el taller) indica cuántas palabras vecinas a izquierda y derecha alrededor de la palabra central se emparejan como contexto para generar pares (palabra, vecina) en entrenamiento."
+        },
+        {
+          "id": "s15-we-005",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En Word2Vec, ¿cómo funciona la arquitectura CBOW (Continuous Bag of Words, sg=0) y cuándo destaca?",
+          "options": [
+            "Usa las palabras vecinas para predecir la palabra central; rápida con palabras frecuentes.",
+            "Usa la palabra central para predecir cada vecina; supera a Skip-gram en palabras muy raras.",
+            "Construye los vectores con una tabla global de coocurrencias sin entrenar una red por ventana.",
+            "Divide cada palabra en n-gramas de caracteres para crear vectores de palabras nunca vistas."
+          ],
+          "correct": 0,
+          "feedback": "CBOW (sg=0, valor por defecto en Gensim) toma el contexto (las vecinas dentro de la ventana) para predecir la palabra central. Es más rápido computacionalmente y funciona bien con palabras frecuentes."
+        },
+        {
+          "id": "s15-we-006",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Por qué en el taller se elige Skip-gram (sg=1) en lugar de CBOW para entrenar Word2Vec?",
+          "options": [
+            "Usa las vecinas para predecir la palabra central.",
+            "Porque parte de la palabra central hacia cada vecina; rinde mejor en corpus pequeños.",
+            "Porque Skip-gram es el único método que puede generar vectores para palabras fuera del vocabulario.",
+            "Porque CBOW ignora el parámetro vector_size y produce siempre vectores dispersos iguales a TF-IDF."
+          ],
+          "correct": 1,
+          "feedback": "Skip-gram (sg=1) predice cada palabra vecina a partir de la palabra central, generando más pares de entrenamiento por frase; por eso aprovecha mejor corpus pequeños y palabras poco frecuentes."
+        },
+        {
+          "id": "s15-we-007",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Cómo aprende GloVe (Stanford, 2014) los embeddings y cómo suele utilizarse en proyectos reales?",
+          "options": [
+            "Entrena ventana a ventana sobre pedazos de palabra.",
+            "Combina el promedio de TF-IDF con un árbol de decisión para etiquetar reseñas sin contexto.",
+            "Usa una tabla global de coocurrencias por pares y suele descargarse preentrenado.",
+            "Predice únicamente la última palabra de cada cláusula para capturar el alcance de las negaciones."
+          ],
+          "correct": 2,
+          "feedback": "GloVe (Global Vectors) factoriza una tabla global con cuántas veces coocurre cada par de palabras en todo el corpus (en lugar de entrenar ventana a ventana) y normalmente se descarga preentrenado sobre millones de textos."
+        },
+        {
+          "id": "s15-we-008",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué ventaja distintiva aporta FastText (Meta/Facebook, 2016) especialmente útil en idiomas flexivos como el español?",
+          "options": [
+            "Elimina todas las stopwords y negaciones automáticamente antes de calcular la similitud coseno.",
+            "Evita almacenar vectores densos reduciendo siempre la dimensionalidad con PCA a 2 componentes.",
+            "Garantiza que las palabras antónimas obtengan siempre similitud coseno negativa (-1.0).",
+            "Arma vectores combinando pedazos (subpalabras), logrando representar palabras nunca vistas."
+          ],
+          "correct": 3,
+          "feedback": "FastText descompone cada palabra en subpalabras/n-gramas de caracteres ('corriendo' → 'corr', 'orri'...). Al sumar esos pedazos, puede construir un vector útil incluso para palabras fuera de vocabulario o variantes morfológicas del español."
+        },
+        {
+          "id": "s15-we-009",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Por qué se dice que el entrenamiento de Word2Vec es auto-supervisado?",
+          "options": [
+            "Extrae pares (palabra, vecina) del propio texto sin etiquetas manuales.",
+            "Requiere que un anotador humano etiquete previamente si cada palabra del diccionario es sinónimo o antónimo.",
+            "Entrena una regresión logística con las etiquetas de sentimiento (0/1) antes de crear la capa oculta.",
+            "Usa K-Means sobre TF-IDF para etiquetar cada reseña."
+          ],
+          "correct": 0,
+          "feedback": "Word2Vec genera automáticamente pares de entrenamiento (palabra central, vecina) recorriendo el texto con una ventana deslizante, sin requerir etiquetas humanas manuales ni la columna objetivo 'sentimiento'."
+        },
+        {
+          "id": "s15-we-010",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Dados los vectores ilustrados a=(3, 4), b=(4, 3) y c=(4, -3), ¿qué mide la similitud coseno y qué resultado da cos(a, b) frente a cos(a, c)?",
+          "options": [
+            "Mide distancia euclidiana con longitud; cos(a, b)=0.00 y cos(a, c)=0.96.",
+            "Mide dirección (sin magnitud); cos(a, b)=0.96 y cos(a, c)=0.00.",
+            "Mide frecuencia compartida en el corpus; cos(a, b)=24 y cos(a, c)=5.",
+            "Mide solo ||a|| del vector mayor; ambos dan 1.0."
+          ],
+          "correct": 1,
+          "feedback": "cos(a, b) = (a·b) / (||a||·||b||) evalúa dirección sin depender de la magnitud: para a=(3,4) y b=(4,3), (12+12)/(5·5) = 24/25 = 0.96 (muy alineados); para a y c=(4,-3), (12-12)/(5·5) = 0 (perpendiculares, sin relación)."
+        },
+        {
+          "id": "s15-we-011",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el taller, el par 'excelente - pesimo' logra similitud coseno 0.49, mayor que 'excelente - buenisimo' (0.42). ¿Por qué NO se cumple que 1 = sinónimos y -1 = antónimos?",
+          "options": [
+            "Porque Gensim invierte el signo del coseno cuando sg=1 para separar mejor los adjetivos positivos.",
+            "Porque las palabras negativas reciben pesos exactamente opuestos en ángulo de 180 grados.",
+            "Porque el coseno mide cercanía de contexto y los antónimos comparten los mismos huecos.",
+            "Porque 'pesimo' y 'excelente' son tratadas como stopwords y reciben idéntico vector inicial."
+          ],
+          "correct": 2,
+          "feedback": "Word2Vec aprende similitud distribucional (contextos parecidos), no polaridad lógica. Tanto 'excelente' como 'pesimo' ocupan las mismas posiciones gramaticales ('me parecio ___', 'aunque el envio es ___'), quedando cerca; similitudes cercanas a -1 son raras dentro de un mismo corpus."
+        },
+        {
+          "id": "s15-we-012",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el taller, la operación vectorial 'buena - mala + malo' arroja 'bueno' (0.72). ¿Por qué funciona esa aritmética?",
+          "options": [
+            "Porque las palabras aparecen ordenadas alfabéticamente y la resta salta un índice fijo en w2v.wv.",
+            "Porque el coseno entre 'bueno' y 'malo' vale -1.0, anulando exactamente la componente negativa.",
+            "Usa un diccionario morfológico para conjugar adjetivos.",
+            "Porque 'buena - mala' captura la dirección 'negativo → positivo' y se traslada a 'malo'."
+          ],
+          "correct": 3,
+          "feedback": "Aunque 'bueno' y 'malo' tengan similitud positiva (0.45), la diferencia vectorial entre pares guarda relaciones paralelas (como masculino/femenino o negativo→positivo): sumar ese desplazamiento a 'malo' apunta cerca de 'bueno'."
+        },
+        {
+          "id": "s15-we-013",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Qué riesgo representan los sesgos en word embeddings (ej. 'ingeniero' más cercano a 'él' que a 'ella')?",
+          "options": [
+            "Reproduce asociaciones injustas del corpus y exige auditoría previa.",
+            "El sesgo impide que el algoritmo converja al calcular la similitud coseno en Skip-gram.",
+            "Es solo el intercepto b de la regresión logística.",
+            "Indica que el parámetro vector_size=50 es demasiado grande para un corpus de 800 reseñas."
+          ],
+          "correct": 0,
+          "feedback": "Los embeddings aprenden patrones estadísticos sin criterio ético: si los textos de entrenamiento asocian 'ingeniero' con 'él', el vector refleja y amplifica ese sesgo social, por lo que deben auditarse antes de usarlos en selección o créditos."
+        },
+        {
+          "id": "s15-we-014",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Al proyectar los embeddings de 50 dimensiones a 2D con PCA (diapositiva 13), ¿qué patrón se observa entre ciudades, partes de producto y adjetivos?",
+          "options": [
+            "Elogios y críticas quedan en extremos opuestos del gráfico, totalmente separados entre sí.",
+            "Se agrupan por tema sin etiquetas previas, pero elogios y críticas quedan mezclados.",
+            "Las 231 palabras quedan dispersas al azar porque PCA destruye completamente el significado semántico.",
+            "Las ciudades se mezclan por su frecuencia IDF."
+          ],
+          "correct": 1,
+          "feedback": "Word2Vec agrupa automáticamente por tema sin etiquetas (ciudades en una zona, partes como 'bateria'/'pantalla' en otra y adjetivos en otra), pero los adjetivos positivos y negativos quedan mezclados por ocupar los mismos huecos sintácticos."
+        },
+        {
+          "id": "s15-we-015",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "¿Cómo convierte w2v.wv.get_mean_vector(tokens) una lista de palabras en un único vector de reseña?",
+          "options": [
+            "Concatena los vectores de cada palabra haciendo crecer el número de columnas según la reseña.",
+            "Multiplica los vectores elemento a elemento y reemplaza las palabras desconocidas con unos.",
+            "Normaliza cada vector a longitud 1 y promedia los del vocabulario.",
+            "Toma solo el vector de mayor frecuencia IDF."
+          ],
+          "correct": 2,
+          "feedback": "get_mean_vector() divide cada embedding presente en el vocabulario por su norma L2 (v_i / ||v_i||) para promediar direcciones, ignora palabras OOV (devuelve ceros si ninguna está, o error si la lista está vacía) y entrega siempre 50 dimensiones."
+        },
+        {
+          "id": "s15-we-016",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "El promedio de Word2Vec falla en reseñas como 'La talla no es mala, cumple bien. No me arrepiento' (P=0.37) y 'Aunque la atención fue mala, al final estoy contenta' (P=0.48). ¿Por qué?",
+          "options": [
+            "Porque get_mean_vector() elimina la palabra 'no' junto con las stopwords de NLTK.",
+            "Porque 50 dimensiones son insuficientes para representar más de tres palabras por frase.",
+            "Porque las reseñas positivas siempre deben usar 'excelente' en la primera palabra de la oración.",
+            "Porque promediar pierde orden, alcance de 'no' y cuál es la cláusula final en reseñas mixtas."
+          ],
+          "correct": 3,
+          "feedback": "Al promediar sin orden ni reglas ('no_mala' o bigramas), 'no' y 'mala' suman dos señales negativas independientes, y en reseñas mixtas los elogios y críticas se cancelan sin saber que la frase de cierre decide (algo que resuelven modelos secuenciales o embeddings contextuales)."
+        },
+        {
+          "id": "s15-we-017",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En las 160 reseñas de prueba del taller, TF-IDF logra F1=0.981 (3 errores, 234 cols) frente a Word2Vec promedio F1=0.956 (7 errores, 50 cols). ¿A qué se debe que gane TF-IDF?",
+          "options": [
+            "Word2Vec necesita millones de textos (o preentrenados); con pocos textos cortos TF-IDF es muy fuerte.",
+            "TF-IDF siempre supera a Word2Vec incluso cuando se entrena con miles de millones de documentos.",
+            "Porque 50 dimensiones siempre contienen más información espuria que 234 columnas dispersas.",
+            "Porque Word2Vec se entrenó con 50 épocas y sufrió sobreajuste grave al memorizar etiquetas de sentimiento."
+          ],
+          "correct": 0,
+          "feedback": "Word2Vec entrenado desde cero sobre solo ~11 900 palabras (640 reseñas cortas) carece del volumen masivo (millones de textos o pesos preentrenados) donde los embeddings brillan; en corpus pequeños con opinión explícita, TF-IDF es un baseline muy sólido."
+        },
+        {
+          "id": "s15-we-018",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En frases cortas con adjetivos raros como 'La entrega es desastrosa.' (7 apariciones en train), Word2Vec da P(pos)=0.11 y TF-IDF duda con 0.48. ¿Por qué acierta mejor Word2Vec?",
+          "options": [
+            "Porque TF-IDF asigna un peso fijo igual a cero a toda palabra con menos de 10 apariciones.",
+            "Ubica 'desastrosa' junto a vecinas negativas frecuentes y transfiere ese peso.",
+            "Porque Word2Vec utiliza 'min_count=2' y duplica la cantidad de ejemplos positivos en train.",
+            "Porque 'entrega' y 'desastrosa' tienen coseno -1.0."
+          ],
+          "correct": 1,
+          "feedback": "TF-IDF trata 'desastrosa' como columna aislada con apenas 7 ejemplos etiquetados. En cambio, Word2Vec la posiciona cerca de palabras negativas más frecuentes ('decepcionante', 'mala', 'horrible'), permitiendo que el clasificador transfiera ese peso."
+        },
+        {
+          "id": "s15-we-019",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Al probar 'La entrega es mediocre.' (20 apariciones), tanto TF-IDF (0.524) como Word2Vec (0.502) fallan por poco (>0.5). ¿Qué explica este empate en duda?",
+          "options": [
+            "Que 'mediocre' fue filtrada por min_count=2 y queda ignorada como palabra OOV en ambos modelos.",
+            "Que 'mediocre' es una stopword de NLTK con coseno 0.",
+            "Suele salir en reseñas mixtas positivas ('si bien es mediocre, contento').",
+            "Que 20 apariciones superan el máximo permitido por TfidfVectorizer antes de aplicar smooth_idf."
+          ],
+          "correct": 2,
+          "feedback": "Incluso con embeddings o TF-IDF, si una palabra como 'mediocre' ocurre a menudo dentro de reseñas mixtas cuyo resultado global es positivo ('si bien el envío es mediocre, ... estoy contento'), ambos modelos heredan esa ambigüedad."
+        },
+        {
+          "id": "s15-we-020",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el taller de Word Embeddings, ¿por qué se quitan tildes y stopwords (con stops_sin_neg) pero NO se aplica stemming ni se crean tokens 'no_'?",
+          "options": [
+            "Porque Gensim lanza KeyError si una palabra contiene más de un carácter alfanumérico sin sufijo.",
+            "Porque Word2Vec exige tildes y artículos.",
+            "Porque quitar el stemming convierte el vector denso en una matriz dispersa compatible con TF-IDF.",
+            "Para conservar palabras legibles y dar su propio vector a cada forma ('bueno'/'buena')."
+          ],
+          "correct": 3,
+          "feedback": "Sin stemming, las palabras completas facilitan leer vecinas y analogías ('buena - mala + malo → bueno' requiere distinguir género), y cada forma aprende su propio vector; para negaciones se compara directamente la representación sin reglas 'no_'."
+        },
+        {
+          "id": "s15-we-021",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A3 del cuaderno:\n```python\ndf['tokens'] = df['resena'].apply(preprocesar)\ndf['texto'] = df['tokens'].str.join(' ')\n```\n¿Por qué se guardan esas dos columnas distintas tras ejecutar `preprocesar()`?",
+          "options": [
+            "Word2Vec recibe lista de tokens (tokens), mientras TF-IDF recibe texto unido (texto).",
+            "Word2Vec exige una cadena separada por espacios y TF-IDF requiere obligatoriamente listas Python.",
+            "tokens conserva los emojis y mayúsculas originales, mientras texto contiene los stems recortados.",
+            "train_test_split exige exactamente dos columnas."
+          ],
+          "correct": 0,
+          "feedback": "Gensim Word2Vec(sentences=...) espera una secuencia de listas de strings (tokens por reseña), mientras que TfidfVectorizer de scikit-learn espera una colección de strings completos unidos con .str.join(' ')."
+        },
+        {
+          "id": "s15-we-022",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A6 se entrena el modelo de Gensim:\n```python\nw2v = Word2Vec(\n    sentences=train_df['tokens'].tolist(),\n    vector_size=50, window=5, min_count=2,\n    sg=1, epochs=50, seed=42, workers=1)\n```\nSi el corpus tiene ~11 900 palabras en 640 reseñas, ¿qué pasaría si dejaras los valores por defecto (`min_count=5`, `sg=0`, `epochs=5`)?",
+          "options": [
+            "Aprendería vectores de 50 dimensiones usando Skip-gram y aumentaría el vocabulario de 231 palabras.",
+            "Usaría 100 dims y CBOW con 5 épocas, perdiendo adjetivos raros por exigir 5 apariciones.",
+            "Entrenaría un modelo preentrenado de GloVe automáticamente descargando los pesos de Stanford.",
+            "Dividiría train_df en un 20% de validación interno igual que validation_split en Keras."
+          ],
+          "correct": 1,
+          "feedback": "Por defecto en Gensim: vector_size=100, min_count=5, sg=0 (CBOW), epochs=5 y workers=3. Con min_count=5 en un corpus pequeño se perderían adjetivos poco frecuentes, y con epochs=5 no convergería bien; además workers=1 con seed=42 asegura reproducibilidad."
+        },
+        {
+          "id": "s15-we-023",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A7 se inspecciona un embedding aprendido:\n```python\nvector = w2v.wv['excelente']\nprint(vector.shape)\nprint(vector[[12, 20, 37, 39, 48]].round(2))\n```\n¿Qué imprime `vector.shape` y por qué la diapositiva 4 aclara que 'las dimensiones no tienen nombre'?",
+          "options": [
+            "Imprime (640, 50); solo esas 5 posiciones guardan el significado positivo del sentimiento.",
+            "Imprime (231,); cada índice corresponde a una de las 231 palabras del vocabulario.",
+            "Imprime (50,); ningún índice equivale a un rasgo aislado, sino al vector completo.",
+            "Imprime (5,); la indexación borra las 45 dimensiones restantes del diccionario w2v.wv."
+          ],
+          "correct": 2,
+          "feedback": "w2v.wv['excelente'] devuelve un arreglo NumPy de forma (50,) correspondiente a vector_size=50. Sus dimensiones son latentes sin etiqueta semántica individual (el significado reside distribuido en las 50 coordenadas juntas)."
+        },
+        {
+          "id": "s15-we-024",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A7 se ejecuta `w2v.wv.most_similar('pesimo', topn=6)` y aparece `'estupendo'` (0.52) entre `'horrible'` (0.55) y `'deficiente'` (0.53). ¿Cómo se explica ese resultado en el código?",
+          "options": [
+            "Porque most_similar() ordena alfabéticamente y no por similitud coseno cuando topn es mayor que 4.",
+            "Porque 'estupendo' tiene 5 apariciones negativas debido a un error al quitar tildes con TILDES.",
+            "Porque la función devuelve tanto los vecinos más cercanos (+1) como los más lejanos (-1).",
+            "Porque 'estupendo' y 'pesimo' aparecen en contextos similares ('aunque el envio es ___')."
+          ],
+          "correct": 3,
+          "feedback": "most_similar() ordena por mayor similitud coseno (contextos compartidos). En frases como 'aunque el envío es ___, estoy...', antónimos como 'estupendo' comparten vecinas con 'pesimo', obteniendo similitud alta (0.52)."
+        },
+        {
+          "id": "s15-we-025",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A8 se ejecuta:\n```python\nanalogia = w2v.wv.most_similar(positive=['buena', 'malo'], negative=['mala'], topn=3)\n```\n¿Qué operación calcula internamente y por qué `'buena'` o `'malo'` no salen en la tabla devuelta?",
+          "options": [
+            "Calcula buena - mala + malo → 'bueno' (0.72), excluyendo las palabras de consulta.",
+            "Calcula buena + mala - malo → 'bueno', e incluye únicamente palabras fuera del vocabulario.",
+            "Calcula el promedio de 'buena' y 'malo' eliminando primero las vecinas de 'mala' con similitud menor a 0.5.",
+            "Calcula similarity('buena', 'mala') y stopwords."
+          ],
+          "correct": 0,
+          "feedback": "most_similar(positive=['buena', 'malo'], negative=['mala']) suma los vectores de positive y resta los de negative (buena - mala + malo ≈ bueno, 0.72), y por diseño excluye de los resultados a las palabras pasadas como consulta."
+        },
+        {
+          "id": "s15-we-026",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "Observa el Bloque A9:\n```python\ndef vector_resena(tokens):\n    return w2v.wv.get_mean_vector(tokens)\nX_train_w2v = np.vstack(train_df['tokens'].apply(vector_resena))\n```\n¿Qué forma tiene `X_train_w2v` (de 640 reseñas) y qué pasa si llega una reseña con tokens desconocidos (OOV) o una lista vacía `[]`?",
+          "options": [
+            "Forma (640, 231); ignora OOV sin error y con lista vacía devuelve un vector promedio de ceros.",
+            "Forma (640, 50); ignora OOV (da ceros si faltan todas) y falla si está vacía.",
+            "Forma (50, 640); lanza KeyError con cualquier palabra OOV.",
+            "Forma (640, 50); np.vstack reemplaza cada palabra OOV por el vector de la palabra más frecuente."
+          ],
+          "correct": 1,
+          "feedback": "Cada vector de reseña tiene dimensión 50, así que np.vstack apila 640 filas × 50 columnas -> (640, 50). get_mean_vector() ignora palabras fuera del vocabulario (devuelve 50 ceros si ninguna está), pero lanza error si la lista está vacía."
+        },
+        {
+          "id": "s15-we-027",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En la Pregunta de Reflexión 1 del cuaderno se comparan `X_train_tfidf[0].nnz` (14 de 234) y `(X_train_w2v[0] != 0).sum()` (50 de 50). ¿De qué depende el ancho de columnas de cada matriz?",
+          "options": [
+            "TF-IDF depende de vector_size (50) y Word2Vec depende del número de reseñas en train_df (640).",
+            "Ambas matrices dependen exclusivamente del número de palabras distintas que tenga esa primera reseña.",
+            "TF-IDF depende del tamaño del vocabulario (234) y Word2Vec de vector_size (50).",
+            "TF-IDF tiene 234 ceros y Word2Vec varía por fila."
+          ],
+          "correct": 2,
+          "feedback": "TF-IDF es dispersa (14 valores ≠ 0 y 220 ceros) y su ancho (234) depende del vocabulario aprendido. Word2Vec promedio es densa (50 de 50 valores ≠ 0) y su ancho fijo (50) depende únicamente del parámetro vector_size."
+        },
+        {
+          "id": "s15-we-028",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A11:\n```python\nerrores = tabla[tabla['real'] != tabla['pred Word2Vec']]\nprint('Errores de Word2Vec:', len(errores))\n```\nLa salida muestra `7` errores (vs `3` de TF-IDF). ¿Qué patrón comparten esas 7 reseñas y en qué rango cae `P(pos) Word2Vec`?",
+          "options": [
+            "Todas usan palabras OOV nunca vistas; P(pos) vale exactamente 0.0 o 1.0 sin términos medios.",
+            "Todas contienen el adjetivo 'desastrosa'; P(pos) cae siempre por debajo de 0.11.",
+            "Son reseñas cortas de 1 sola palabra positiva; TF-IDF también falla exactamente en las 7.",
+            "Son mixtas o con negación ('no'); P(pos) ronda 0.37 a 0.58 (cerca de 0.5)."
+          ],
+          "correct": 3,
+          "feedback": "Las 7 reseñas donde falla Word2Vec tienen negaciones ('no es mala') o mezcla de elogio y crítica con decisión al final, quedando con probabilidades indecisas cerca de 0.5 (0.37 a 0.58); TF-IDF falla en 3 de esas mismas 7."
+        },
+        {
+          "id": "s15-we-029",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En el Bloque A12 se cuenta la frecuencia de adjetivos en entrenamiento así:\n```python\nconteo = train_df['tokens'].explode().value_counts()\nconteo.reindex(adjetivos)\n```\n¿Qué logra `.explode()` sobre la columna de listas `tokens` y qué devuelve `.reindex(adjetivos)` si falta uno?",
+          "options": [
+            "Despliega cada token en su propia fila para contar frecuencias; reindex pone NaN si falta.",
+            "Convierte la lista de tokens en una matriz TF-IDF; reindex lanza KeyError si falta algún adjetivo.",
+            "Aplica stemming y borra bajo min_count.",
+            "Ordena las reseñas por longitud máxima (55 palabras); reindex sustituye lo faltante por el promedio."
+          ],
+          "correct": 0,
+          "feedback": "Como cada celda de train_df['tokens'] es una lista, .explode() expande cada token a una fila individual para que .value_counts() cuente apariciones en todo el corpus de train. Luego .reindex(adjetivos) consulta los pedidos (devolviendo NaN si falta alguno)."
+        },
+        {
+          "id": "s15-we-030",
+          "category": "semana15emb",
+          "categoryName": "Semana 15 · Word Embeddings",
+          "text": "En los Bloques B1 y B2 finales:\n```python\nw2v_final.save('w2v_resenas.model')\njoblib.dump(clf_final, 'clasificador_w2v.pkl')\n```\nEl vocabulario pasa de `231` a `232` palabras (`'magnificas'`). ¿Por qué se guardan 2 archivos separados en lugar de un `Pipeline` y cómo se clasifica `'El celular llegó roto...'` si `'roto'` no está?",
+          "options": [
+            "Porque joblib corrompe archivos de texto; 'roto' provoca un KeyError al ejecutar predict_proba.",
+            "Gensim no es de sklearn (no va en Pipeline); get_mean_vector ignora 'roto' sin error.",
+            "Porque w2v_resenas.model ya incluye preprocesar() dentro; 'roto' se añade automáticamente al guardar.",
+            "Porque scikit-learn solo admite Pipeline cuando vector_size vale 100; 'roto' se reemplaza por 'pesima'."
+          ],
+          "correct": 1,
+          "feedback": "Word2Vec es de Gensim (save/load) y no implementa transform de scikit-learn para ir dentro de un Pipeline junto a LogisticRegression (joblib). Al predecir con texto nuevo, deben ejecutarse preprocesar() → vector_nuevo() → predict_proba[:, 1]; get_mean_vector() ignora 'roto' (OOV) y predice 0.09 gracias a 'pesima' y 'devolucion'."
         }
       ]
     }
